@@ -3,9 +3,10 @@ import path from "path";
 
 const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com;
+    script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com;
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: https://img.clerk.com https:;
+    img-src 'self' blob: data: https://img.clerk.com https://images.unsplash.com https://i.ytimg.com;
+    media-src 'self' blob: data:;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
@@ -52,6 +53,10 @@ const nextConfig: NextConfig = {
           {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
           },
         ],
       },
