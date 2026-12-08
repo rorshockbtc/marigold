@@ -16,13 +16,13 @@ export function Footer() {
             <span>Marigold Insights</span>
           </div>
           <p className="text-secondary text-sm leading-relaxed max-w-sm">
-            Non-partisan civic data exploration engineered for local browser memory execution and 100% Zero-PII cloud compliance.
+            Local-first public data analysis and civic storytelling built for your laptop. Zero cloud uploads for private files; instant browser compute for public data.
           </p>
           <div className="pt-2 flex flex-wrap items-center gap-2">
-            <span className="bg-muted text-secondary px-3 py-1 rounded-full text-xs font-mono font-bold border border-border-soft inline-block">
-              Engine Version 1.3.0
+            <span className="bg-muted text-secondary px-3 py-1 rounded-full text-xs font-medium tracking-wide border border-border-soft inline-block tabular-nums">
+              Engine v1.3.0
             </span>
-            <span className="bg-emerald-50 text-emerald-900 px-3 py-1 rounded-full text-xs font-mono font-bold border border-emerald-200 inline-block">
+            <span className="bg-[#2D5A3D]/10 text-[#2D5A3D] px-3 py-1 rounded-full text-xs font-semibold tracking-wide border border-[#2D5A3D]/20 inline-block">
               Zero-PII Verified
             </span>
           </div>
@@ -30,17 +30,38 @@ export function Footer() {
 
         {/* Link Columns */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 lg:w-2/3 lg:justify-items-end text-sm">
-          {/* Column 1: Audits & Tools */}
+          {/* Column 1: Platform */}
           <div className="space-y-3.5 flex flex-col">
-            <h4 className="font-bold text-foreground font-serif tracking-tight">Audits &amp; Tools</h4>
+            <h4 className="font-bold text-foreground font-serif tracking-tight">Platform</h4>
             <Link
-              href="/reports/mississippi-playbook-analysis"
-              className="text-primary font-bold hover:text-accent transition-colors"
+              href="/how-it-works"
+              className="text-primary font-semibold hover:text-accent transition-colors"
             >
-              State Audits (MS &amp; NC)
+              How It Works
+            </Link>
+            <Link href="/data-stories" className="text-secondary hover:text-primary transition-colors">
+              Data Stories
+            </Link>
+            <Link href="/county" className="text-secondary hover:text-primary transition-colors">
+              County Lookup
+            </Link>
+            <Link href="/sandbox" className="text-secondary hover:text-primary transition-colors flex items-center gap-1.5">
+              <FlaskConical className="w-4 h-4 text-[#B45309]" />
+              <span>Public Data Lake</span>
             </Link>
             <Link href="/manifold" className="text-secondary hover:text-primary transition-colors">
               3D County Map
+            </Link>
+          </div>
+
+          {/* Column 2: Guides & Audits */}
+          <div className="space-y-3.5 flex flex-col">
+            <h4 className="font-bold text-foreground font-serif tracking-tight">Guides &amp; Audits</h4>
+            <Link
+              href="/reports/mississippi-playbook-analysis"
+              className="text-secondary hover:text-primary transition-colors font-medium"
+            >
+              State Reports (MS &amp; NC)
             </Link>
             <Link href="/playbooks" className="text-secondary hover:text-primary transition-colors">
               14 Audit Playbooks
@@ -48,29 +69,8 @@ export function Footer() {
             <Link href="/registry" className="text-secondary hover:text-primary transition-colors">
               50-State Voter Registry
             </Link>
-            <Link
-              href="/sandbox"
-              className="text-accent hover:text-primary transition-colors flex items-center gap-1.5 font-bold pt-1"
-            >
-              <FlaskConical className="w-4 h-4" />
-              <span>Public Sandbox</span>
-            </Link>
-          </div>
-
-          {/* Column 2: Guides & Standards */}
-          <div className="space-y-3.5 flex flex-col">
-            <h4 className="font-bold text-foreground font-serif tracking-tight">Guides &amp; Standards</h4>
-            <Link href="/overview" className="text-secondary hover:text-primary transition-colors font-semibold">
-              Overview &amp; One-Pager
-            </Link>
-            <Link href="/perspectives" className="text-secondary hover:text-primary transition-colors">
-              Worldviews &amp; FAQ
-            </Link>
             <Link href="/compliance" className="text-secondary hover:text-primary transition-colors">
               FEMA &amp; Zero-PII Standards
-            </Link>
-            <Link href="/developers" className="text-secondary hover:text-primary transition-colors">
-              Developer Docs
             </Link>
             <Link href="/privacy" className="text-secondary hover:text-primary transition-colors">
               Privacy &amp; Terms

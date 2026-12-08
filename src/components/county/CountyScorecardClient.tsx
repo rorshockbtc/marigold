@@ -244,7 +244,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <MarigoldIcon className="w-7 h-7 text-[#B45309]" />
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#B45309]">
+              <span className="text-xs tabular-nums font-bold uppercase tracking-wider text-[#B45309]">
                 Marigold Civic Infrastructure Scorecard · {totalIndexed.toLocaleString()} U.S. Counties
               </span>
             </div>
@@ -300,7 +300,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
                       className="w-full px-4 py-2.5 text-left hover:bg-[#FAF8F5] flex items-center justify-between text-sm transition-colors"
                     >
                       <span className="font-semibold text-[#1C1917]">{opt.label}</span>
-                      <span className="text-xs font-mono text-[#78716C]">
+                      <span className="text-xs tabular-nums text-[#78716C]">
                         FIPS {opt.county_fips}
                         {opt.population > 0 ? ` · Pop ${opt.population.toLocaleString()}` : ''}
                       </span>
@@ -313,7 +313,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
 
           {/* Quick-Pick Spotlights */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#78716C] mr-1">
+            <span className="text-xs tabular-nums uppercase tracking-wider text-[#78716C] mr-1">
               Spotlights:
             </span>
             {SPOTLIGHT_CHIPS.map((chip) => (
@@ -340,7 +340,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
       {/* Active County Report Card */}
       <section className="max-w-5xl mx-auto px-4 sm:px-8 pt-10 space-y-10">
         {loading && !county ? (
-          <div className="py-16 text-center text-sm font-mono text-[#78716C]">
+          <div className="py-16 text-center text-sm tabular-nums text-[#78716C]">
             Loading county civic scorecard…
           </div>
         ) : county ? (
@@ -348,7 +348,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
             {/* County Title & Actions Bar */}
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DEC9] pb-6">
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#57534E] mb-1.5">
+                <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums text-[#57534E] mb-1.5">
                   <span className="px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900 font-bold">
                     FIPS {county.county_fips}
                   </span>
@@ -397,7 +397,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
             <div className="space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-2">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B45309]">
+                  <span className="text-[11px] tabular-nums font-bold uppercase tracking-wider text-[#B45309]">
                     01 · Physical Infrastructure
                   </span>
                   <h3 className="text-xl font-serif font-bold text-[#1C1917]">
@@ -445,7 +445,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
             <div className="space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-2">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B45309]">
+                  <span className="text-[11px] tabular-nums font-bold uppercase tracking-wider text-[#B45309]">
                     02 · Housing &amp; Household Economy
                   </span>
                   <h3 className="text-xl font-serif font-bold text-[#1C1917]">
@@ -497,7 +497,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
             <div className="space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-2">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B45309]">
+                  <span className="text-[11px] tabular-nums font-bold uppercase tracking-wider text-[#B45309]">
                     03 · Public Money &amp; Local Tax Base
                   </span>
                   <h3 className="text-xl font-serif font-bold text-[#1C1917]">
@@ -552,7 +552,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
             <div className="space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-2">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B45309]">
+                  <span className="text-[11px] tabular-nums font-bold uppercase tracking-wider text-[#B45309]">
                     04 · Health &amp; Access Infrastructure
                   </span>
                   <h3 className="text-xl font-serif font-bold text-[#1C1917]">
@@ -604,7 +604,7 @@ Full zero-PII data: https://marigoldinsights.org/county?fips=${county.county_fip
             {/* Bottom Callout to Run Custom SQL */}
             <div className="rounded-xl bg-[#F6F3EC] border border-[#E5DEC9] p-6 flex flex-wrap items-center justify-between gap-4">
               <div className="max-w-xl space-y-1">
-                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#B45309]">
+                <p className="text-xs tabular-nums font-bold uppercase tracking-wider text-[#B45309]">
                   100% Local DuckDB-Wasm · SHA-256 Verified
                 </p>
                 <h4 className="text-lg font-serif font-bold text-[#1C1917]">
@@ -646,12 +646,12 @@ function MetricCell({
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-[#57534E]">{label}</span>
         {percentile && (
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#F6F3EC] border border-[#E5DEC9] text-[#57534E]">
+          <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-[#F6F3EC] border border-[#E5DEC9] text-[#57534E]">
             {percentile}
           </span>
         )}
       </div>
-      <div className={`text-2xl font-mono font-bold tracking-tight flex items-center gap-1.5 ${alert ? 'text-[#B45309]' : 'text-[#1C1917]'}`}>
+      <div className={`text-2xl tabular-nums font-bold tracking-tight flex items-center gap-1.5 ${alert ? 'text-[#B45309]' : 'text-[#1C1917]'}`}>
         {alert && <AlertTriangle className="w-4 h-4 text-[#B45309] shrink-0" />}
         <span>{value}</span>
       </div>

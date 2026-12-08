@@ -204,56 +204,56 @@ export const MarigoldPetalHub: React.FC = () => {
   const maxVal = Math.max(...active.bars.map((b) => b.value), 1);
 
   return (
-    <section id="petal-hub" className="border-b border-[#E5DEC9] bg-[#FAF8F5] py-16 px-4 sm:px-8">
-      <div className="max-w-6xl mx-auto space-y-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#B45309]">
-              01 · One Local Hub, Many Data Petals
-            </span>
+    <section id="petal-hub" className="border-b border-[#E5DEC9] bg-[#FAF8F5] py-20 sm:py-24 px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto space-y-12">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">
+              One Local Hub, Many Data Petals
+            </p>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-[#111827]">
               Pick a petal. <span className="italic font-normal text-[#B45309]">Watch the data rearrange.</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
-              Like a marigold bloom, one local DuckDB-Wasm engine sits at the center while radiating petals pull from federal infrastructure, housing, public money, banking, health, disasters, or your own offline files—anchored by marigold leaves connecting directly into Pipes.
+            <p className="text-base text-[#4B5563] leading-relaxed">
+              Like a marigold bloom, one local analytical engine sits at the center while radiating petals pull from bridges, housing, federal spending, banking, health, disasters, or offline files—anchored by marigold leaves connecting cleanly into Pipes.
             </p>
           </div>
           <Link
             href="/county"
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D6CEBA] bg-white text-xs font-mono font-semibold text-[#111827] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#D6CEBA] bg-white text-sm font-semibold text-[#111827] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
           >
             <span>Look Up Any County</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left 5 cols: Interactive Botanical Marigold Petal SVG Diagram */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="w-full max-w-[380px] aspect-square relative">
+            <div className="w-full max-w-[390px] aspect-square relative">
               <svg
-                viewBox="0 0 400 420"
+                viewBox="0 0 400 424"
                 className="w-full h-full overflow-visible select-none"
                 role="group"
                 aria-label="Interactive Marigold Data Petals Hub"
               >
-                {/* Delicate botanical stem & two Marigold Leaves connecting down toward Pipes ||| */}
+                {/* Delicate botanical stem & two Marigold Leaves connecting down toward Pipes */}
                 <path
-                  d="M200 205 L200 398"
+                  d="M200 205 L200 396"
                   stroke="#2D5A3D"
                   strokeWidth="2"
                   strokeOpacity="0.45"
                   fill="none"
                 />
                 <path
-                  d="M200 356 C168 340, 146 346, 134 364 C156 376, 180 370, 200 356 Z"
+                  d="M200 354 C166 338, 144 344, 132 362 C154 374, 178 368, 200 354 Z"
                   fill="#2D5A3D"
                   fillOpacity="0.16"
                   stroke="#2D5A3D"
                   strokeWidth="1.25"
                 />
                 <path
-                  d="M200 368 C232 352, 254 358, 266 376 C244 388, 220 382, 200 368 Z"
+                  d="M200 366 C234 350, 256 356, 268 374 C246 386, 222 380, 200 366 Z"
                   fill="#2D5A3D"
                   fillOpacity="0.16"
                   stroke="#2D5A3D"
@@ -264,11 +264,12 @@ export const MarigoldPetalHub: React.FC = () => {
                   y="412"
                   textAnchor="middle"
                   fill="#2D5A3D"
-                  fontSize="11"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fontWeight="700"
+                  fontSize="11.5"
+                  fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+                  fontWeight="600"
+                  letterSpacing="0.06em"
                 >
-                  PIPES ||| LEAF &amp; ASTERISK * BRIDGE
+                  PIPES ARCHIVE · ASTERISK BRIDGE
                 </text>
 
                 {/* Faint compass orbit ring */}
@@ -277,8 +278,8 @@ export const MarigoldPetalHub: React.FC = () => {
                   cy="190"
                   r="138"
                   fill="none"
-                  stroke="rgba(17,24,39,0.1)"
-                  strokeDasharray="3 4"
+                  stroke="rgba(17,24,39,0.09)"
+                  strokeDasharray="3 5"
                 />
 
                 {/* 8 Interactive Radiating Petals */}
@@ -304,7 +305,6 @@ export const MarigoldPetalHub: React.FC = () => {
                       }}
                       className="cursor-pointer outline-none group"
                     >
-                      {/* Petal silhouette oriented outward from central hub */}
                       <ellipse
                         cx={px}
                         cy={py}
@@ -312,20 +312,19 @@ export const MarigoldPetalHub: React.FC = () => {
                         ry="24"
                         transform={`rotate(${angleDeg} ${px} ${py})`}
                         fill={isSelected ? '#B45309' : '#F3EFE9'}
-                        stroke={isSelected ? '#92400E' : 'rgba(180, 83, 9, 0.35)'}
+                        stroke={isSelected ? '#92400E' : 'rgba(180, 83, 9, 0.32)'}
                         strokeWidth={isSelected ? 2 : 1.25}
                         style={{
                           transition:
                             'fill 240ms ease, stroke 240ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
                         }}
                       />
-                      {/* Always-upright petal label */}
                       <text
                         x={px}
                         y={py + 4}
                         textAnchor="middle"
                         fill={isSelected ? '#FAF8F5' : '#111827'}
-                        fontSize="11.5"
+                        fontSize="12"
                         fontWeight={isSelected ? '700' : '600'}
                         fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
                       >
@@ -342,15 +341,15 @@ export const MarigoldPetalHub: React.FC = () => {
                   r="48"
                   fill="#FAF8F5"
                   stroke="#B45309"
-                  strokeWidth="2.5"
+                  strokeWidth="2.2"
                 />
                 <circle
                   cx="200"
                   cy="190"
                   r="41"
                   fill="#FEF3C7"
-                  fillOpacity="0.6"
-                  stroke="rgba(180, 83, 9, 0.25)"
+                  fillOpacity="0.55"
+                  stroke="rgba(180, 83, 9, 0.22)"
                   strokeWidth="1"
                 />
                 <text
@@ -369,8 +368,9 @@ export const MarigoldPetalHub: React.FC = () => {
                   textAnchor="middle"
                   fill="#111827"
                   fontSize="9.5"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
                   fontWeight="700"
+                  letterSpacing="0.08em"
                 >
                   LOCAL HUB
                 </text>
@@ -378,13 +378,13 @@ export const MarigoldPetalHub: React.FC = () => {
             </div>
 
             {/* Mobile-friendly accessible pill fallback row */}
-            <div className="flex flex-wrap justify-center gap-1.5 mt-3 lg:hidden">
+            <div className="flex flex-wrap justify-center gap-2 mt-4 lg:hidden">
               {PETAL_LENSES.map((lens, idx) => (
                 <button
                   key={lens.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`min-h-[38px] px-3 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     idx === activeIdx
                       ? 'bg-[#B45309] text-white border-[#B45309]'
                       : 'bg-white text-[#4B5563] border-[#E5DEC9]'
@@ -397,33 +397,29 @@ export const MarigoldPetalHub: React.FC = () => {
           </div>
 
           {/* Right 7 cols: Live Editorial Data Plate */}
-          <div className="lg:col-span-7 bg-white border border-[#E5DEC9] rounded-2xl p-6 sm:p-7 space-y-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5DEC9] pb-4">
-              <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#B45309]">
-                  {active.domain}
-                </span>
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#111827] mt-1 leading-snug">
-                  {active.headline}
-                </h3>
-              </div>
+          <div className="lg:col-span-7 bg-white border border-[#E5DEC9] rounded-2xl p-7 sm:p-9 space-y-7 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+            <div className="border-b border-[#EFECE4] pb-5 space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+                {active.domain}
+              </p>
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#111827] leading-snug">
+                {active.headline}
+              </h3>
             </div>
 
             {/* Spring-animated Horizontal Bars */}
-            <div className="space-y-3.5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#4B5563]">
-                {active.unit}
-              </div>
+            <div className="space-y-4">
+              <div className="text-xs font-medium text-[#6B7280]">{active.unit}</div>
               {active.bars.map((bar, i) => {
                 const widthPct = Math.max(10, Math.round((bar.value / maxVal) * 100));
                 return (
-                  <div key={`${active.id}-${bar.label}`} className="space-y-1">
-                    <div className="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
-                      <span className={i === 0 ? 'font-bold text-[#111827]' : 'font-medium text-[#374151]'}>
+                  <div key={`${active.id}-${bar.label}`} className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-2 text-sm">
+                      <span className={i === 0 ? 'font-semibold text-[#111827]' : 'font-medium text-[#374151]'}>
                         {bar.label}
                       </span>
                       <span
-                        className={`font-mono tabular-nums ${
+                        className={`tabular-nums ${
                           i === 0 ? 'font-bold text-[#B45309]' : 'font-semibold text-[#111827]'
                         }`}
                       >
@@ -444,34 +440,31 @@ export const MarigoldPetalHub: React.FC = () => {
               })}
             </div>
 
-            {/* Story + Caveat Counterpoint (Hairline divided, zero nested cards) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-[#E5DEC9]">
+            {/* Story + Caveat Counterpoint */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5 border-t border-[#EFECE4]">
               <div className="space-y-1.5">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#B45309]">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
                   The Finding
                 </div>
                 <p className="text-sm font-serif text-[#111827] leading-relaxed">{active.story}</p>
               </div>
-              <div className="space-y-1.5 sm:border-l sm:border-[#E5DEC9] sm:pl-5">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#4B5563]">
+              <div className="space-y-1.5 sm:border-l sm:border-[#EFECE4] sm:pl-6">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                   What Raw Numbers Can Hide
                 </div>
-                <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">{active.caveat}</p>
+                <p className="text-sm text-[#4B5563] leading-relaxed">{active.caveat}</p>
               </div>
             </div>
 
-            {/* SQL Provenance & Action Footer */}
-            <div className="pt-4 border-t border-[#E5DEC9] flex flex-wrap items-center justify-between gap-3">
-              <div className="space-y-0.5 max-w-md">
-                <div className="text-xs font-mono text-[#4B5563] truncate">SQL &gt; {active.sql}</div>
-                <div className="text-xs font-mono text-[#6B7280]">{active.source}</div>
-              </div>
+            {/* Source & Action Footer */}
+            <div className="pt-5 border-t border-[#EFECE4] flex flex-wrap items-center justify-between gap-4">
+              <div className="text-xs text-[#6B7280] max-w-sm leading-relaxed">{active.source}</div>
               <Link
                 href={active.href}
-                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#B45309] hover:bg-[#111827] text-white text-xs font-semibold transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B45309] hover:bg-[#111827] text-white text-xs sm:text-sm font-semibold transition-colors"
               >
                 <span>{active.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
