@@ -344,12 +344,51 @@ export const DataExplorerLayout: React.FC = () => {
     }
   };
 
-  // Handle ?starter=<id> or ?dataset=<id> deep links (e.g. from /county Scorecard)
+  const mountRemotePublicUrl = async (remoteUrl: string) => {
+    if (!isReady) return;
+    setIsMountingPublicDataset('remote');
+    try {
+      const res = await fetch('/api/fetch-public-dataset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: remoteUrl }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setExportBanner(data.error || 'Could not fetch remote public dataset.');
+        return;
+      }
+      const mounted = await mountCsvTextAsDataFile(data.filename, data.csvText);
+      setActivePublicDatasetId(null);
+      setActiveSchema({ fileName: data.filename, schema: mounted.schema });
+      setMountedRowCount(mounted.rowCount);
+      setMountedFormat('CSV');
+      setActiveStoryMeta({
+        sourceLine: `Fetched live (${data.sourceFormat}): ${new URL(data.sourceUrl).hostname}`,
+        sha256: data.sha256,
+      });
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `${Date.now()}-remote`,
+          role: 'system',
+          text: `Streamed public ${data.sourceFormat} from ${new URL(data.sourceUrl).hostname} into local DuckDB-Wasm (${mounted.rowCount.toLocaleString()} rows · SHA-256 ${String(data.sha256).slice(0, 12)}…). Ask Mari any question about this dataset.`,
+        },
+      ]);
+    } catch {
+      setExportBanner('Network error fetching public dataset URL.');
+    } finally {
+      setIsMountingPublicDataset(null);
+    }
+  };
+
+  // Handle ?starter=<id>, ?dataset=<id>, or ?fetchUrl=<https://...> deep links
   useEffect(() => {
     if (!isReady || deepLinkHandledRef.current || typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const starterId = params.get('starter');
     const datasetId = params.get('dataset') as MountablePublicDataset['id'] | null;
+    const fetchUrl = params.get('fetchUrl');
     if (starterId) {
       const match = CURATED_PIPE_STORY_STARTERS.find((s) => s.id === starterId);
       if (match) {
@@ -361,6 +400,11 @@ export const DataExplorerLayout: React.FC = () => {
     if (datasetId && datasetId in PUBLIC_CIVIC_DATASETS) {
       deepLinkHandledRef.current = true;
       mountPublicDatasetToDuckDB(PUBLIC_CIVIC_DATASETS[datasetId]);
+      return;
+    }
+    if (fetchUrl && fetchUrl.startsWith('https://')) {
+      deepLinkHandledRef.current = true;
+      mountRemotePublicUrl(fetchUrl);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isReady]);

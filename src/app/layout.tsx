@@ -36,13 +36,13 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Marigold Insights | Citizen Volunteer Network",
-  description: "Air-gapped, zero-cloud civic data auditing platform. Perform non-partisan voter roll verification, NCOA anomaly checks, and FEMA HSGP compliance audits directly in your browser's local memory.",
+  title: "Marigold Insights ❁ | Local-First Public Big Data & Civic Stories",
+  description: "Explore millions of rows of public federal data—bridges, housing permits, federal spending, Treasury fiscal reports, hospitals, and local civic files—directly in browser DuckDB-Wasm or offline air-gapped compute.",
   metadataBase: new URL("https://marigoldinsights.org"),
-  keywords: ["civic data", "voter roll audit", "local compute", "non-partisan", "FEMA compliance", "NCOA check", "citizen volunteer"],
+  keywords: ["public data analysis", "local-first analytics", "DuckDB-Wasm", "civic data stories", "county scorecard", "FHWA bridges", "USAspending", "Census building permits", "zero-PII offline compute"],
   openGraph: {
-    title: "Marigold Insights | Citizen Volunteer Network",
-    description: "Air-gapped, zero-cloud civic data auditing platform. 100% local browser execution for secure, non-partisan voter and address verification.",
+    title: "Marigold Insights ❁ | Local-First Public Big Data & Civic Stories",
+    description: "Big public data built for your laptop. Explore 3,200+ U.S. counties, subscribe to recurring federal data watches, or run air-gapped offline audits.",
     url: "https://marigoldinsights.org",
     siteName: "Marigold Insights",
     locale: "en_US",
@@ -52,14 +52,14 @@ export const metadata: Metadata = {
         url: "/hero-landscape.png",
         width: 1200,
         height: 630,
-        alt: "Marigold Insights - Non-Partisan Voter Verification",
+        alt: "Marigold Insights - Local-First Public Big Data & Civic Stories",
       }
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marigold Insights | Citizen Volunteer Network",
-    description: "Air-gapped, zero-cloud civic data auditing platform. 100% local browser execution for secure, non-partisan verification.",
+    title: "Marigold Insights ❁ | Local-First Public Big Data & Civic Stories",
+    description: "Big public data built for your laptop. Subscribe to recurring federal data watches, tell verifiable data stories, or analyze private files offline.",
     images: ["/hero-landscape.png"],
   },
 };
