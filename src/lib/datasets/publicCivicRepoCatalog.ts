@@ -17,7 +17,15 @@ export interface PublicDataRepoEvaluation {
 }
 
 export interface MountablePublicDataset {
-  id: 'usCountyAtlas' | 'msNcBenchmarks' | 'femaContinuity' | 'publicHealthAccess' | 'irsFdicFiscal';
+  id:
+    | 'usCountyAtlas'
+    | 'msNcBenchmarks'
+    | 'femaContinuity'
+    | 'publicHealthAccess'
+    | 'irsFdicFiscal'
+    | 'bridgesInfrastructure'
+    | 'housingEconomy'
+    | 'federalSpending';
   label: string;
   shortLabel: string;
   filename: string;
@@ -32,8 +40,11 @@ export interface MountablePublicDataset {
   keyColumns: string[];
 }
 
+export type StoryCategory = 'infrastructure' | 'economy' | 'health-disasters' | 'elections';
+
 export interface CuratedPipeStoryStarter {
   id: string;
+  category: StoryCategory;
   title: string;
   subtitle: string;
   pipeSlug:
@@ -50,6 +61,8 @@ export interface CuratedPipeStoryStarter {
   chartType: 'bar' | 'line';
   xKey: string;
   yKey: string;
+  unitLabel?: string;
+  sourceLine?: string;
   chartTitle: string;
   hookTitle: string;
   hookNarrative: string;
@@ -156,6 +169,50 @@ export const EVALUATED_PUBLIC_DATA_REPOS: PublicDataRepoEvaluation[] = [
     joinKey: '5-digit county_fips (76,727 branches · $17.40T deposits across 3,195 counties)',
     status: 'adopted',
     summary: 'Aggregates 2024 bank branches, unique FDIC charters (CERT), deposits ($M), and 38 banking-desert counties nationwide.',
+  },
+  {
+    id: 'fhwa-nbi-2025',
+    name: 'FHWA 2025 National Bridge Inventory (NBI — All 52 Jurisdictions)',
+    agencyOrMaintainer: 'U.S. Department of Transportation · Federal Highway Administration',
+    url: 'https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/',
+    sha256: '81d35258f726c322d651d4afd25f521c8a0e0a024d63f671b2fb202658e54eff',
+    license: '17 U.S.C. 105 Federal Public Domain',
+    joinKey: '5-digit county_fips (624,167 bridges · 41,677 poor · 163.8M daily crossings)',
+    status: 'adopted',
+    summary: 'Rolls up every inspected U.S. highway bridge onto county_fips with Good/Fair/Poor condition ratings, daily commuter traffic (ADT) over deficient bridges, and median bridge age.',
+  },
+  {
+    id: 'chr-2025-county',
+    name: 'County Health Rankings & Roadmaps 2025 Analytic Data',
+    agencyOrMaintainer: 'UW Population Health Institute (Compiled Census ACS / BLS / EPA / NCES)',
+    url: 'https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025.csv',
+    sha256: 'e5a038a89439b1a7a872a62c6699cd3aa69f5d02ca2f6aac4d16749a146a833e',
+    license: 'Open Academic / Federal Compiled Public Data',
+    joinKey: '5-digit county_fips (3,152 counties · housing burden, broadband, income, school funding)',
+    status: 'adopted',
+    summary: 'Unifies county median household income, severe housing cost burden (50%+ of income), homeownership, broadband access, child care cost burden, school funding adequacy, and PM2.5 air quality.',
+  },
+  {
+    id: 'census-bps-2024-2025',
+    name: 'U.S. Census 2024-2025 Annual County Building Permits Survey',
+    agencyOrMaintainer: 'U.S. Census Bureau Construction Indicators',
+    url: 'https://www2.census.gov/econ/bps/County/co2025a.txt',
+    sha256: '5d523b1ff172c886ee7f2bc770c82c8c5470b5aaaec5f63441a18c621c80b30e',
+    license: '17 U.S.C. 105 Federal Public Domain',
+    joinKey: '5-digit county_fips (1,428,446 housing units permitted in 2025 · $378.53B valuation)',
+    status: 'adopted',
+    summary: 'Tracks single-family and multi-family residential housing permits, dollar valuation, and year-over-year construction growth across U.S. counties.',
+  },
+  {
+    id: 'usaspending-fy24-fy25-county',
+    name: 'USAspending.gov FY2024-FY2025 County Federal Obligations, Grants & Contracts',
+    agencyOrMaintainer: 'U.S. Department of the Treasury · Bureau of the Fiscal Service',
+    url: 'https://api.usaspending.gov/api/v2/search/spending_by_geography/',
+    sha256: 'ae5a7c0943d9f9e2040dd0e05888a5d57dbf10d4d94aab9734f59f4e07207c59',
+    license: '17 U.S.C. 105 Federal Public Domain',
+    joinKey: '5-digit county_fips (3,222 counties · $4.07T total · $709.5B contracts · $313.2B grants)',
+    status: 'adopted',
+    summary: 'Keyless Treasury place-of-performance breakdown of total federal obligations, direct grants, and federal contracts by county for FY2024 and FY2025.',
   },
 ];
 
@@ -274,121 +331,277 @@ export const PUBLIC_CIVIC_DATASETS: Record<MountablePublicDataset['id'], Mountab
     description: 'IRS SOI 2022-2023 county tax-return & Adjusted Gross Income migration joined against 76,727 FDIC branches ($17.40T deposits) and Census CVAP active registration.',
     keyColumns: ['county_fips', 'state_abbr', 'county_name', 'irs_net_returns', 'irs_net_agi_millions', 'fdic_branches_2024', 'fdic_unique_banks_2024', 'fdic_deposits_millions_2024', 'banking_desert_flag'],
   },
+  bridgesInfrastructure: {
+    id: 'bridgesInfrastructure',
+    label: '3,214 Counties · FHWA 2025 National Bridge Inventory (624,167 Bridges)',
+    shortLabel: 'FHWA Bridges 2025',
+    filename: 'us_county_bridges_infrastructure_2025.csv',
+    publicPath: '/datasets/civic/us_county_bridges_infrastructure_2025.csv',
+    rows: 3214,
+    sha256: '6b1212ce7fd74874ef09c2ef675490aa6408e490b010f67061bd409832a0090c',
+    parquetFilename: 'us_county_bridges_infrastructure_2025.parquet',
+    parquetPath: '/datasets/civic/us_county_bridges_infrastructure_2025.parquet',
+    parquetSha256: '273d3bc752781823c611b02945b35875c43ca667edd0435a60bfaffe700d8f29',
+    primaryMetricCol: 'poor_bridge_daily_traffic',
+    description: 'Every inspected highway bridge in the U.S. (624,167 total; 41,677 poor-condition) rolled onto 5-digit county_fips with daily commuter crossings over deficient bridges and median bridge age.',
+    keyColumns: ['county_fips', 'state_abbr', 'county_name', 'total_bridges', 'poor_bridges', 'poor_bridge_pct', 'poor_bridge_daily_traffic', 'avg_bridge_age_years', 'bridges_over_50_pct'],
+  },
+  housingEconomy: {
+    id: 'housingEconomy',
+    label: '3,152 Counties · 2025 Housing Burden, Building Permits & Broadband',
+    shortLabel: 'Housing & Permits 2025',
+    filename: 'us_county_housing_economy_2025.csv',
+    publicPath: '/datasets/civic/us_county_housing_economy_2025.csv',
+    rows: 3152,
+    sha256: 'b443a8624c60dc83cff98c68253082dd59ea4ef4956d509e794cf51182b9a381',
+    parquetFilename: 'us_county_housing_economy_2025.parquet',
+    parquetPath: '/datasets/civic/us_county_housing_economy_2025.parquet',
+    parquetSha256: '20c2bb05b029b40d9029e04a7abceaa880e1268f104b42e253d59a7d6e73862d',
+    primaryMetricCol: 'severe_housing_cost_burden_pct',
+    description: 'Joins County Health Rankings 2025 (median income, severe housing cost burden, homeownership, broadband, child care, school funding) with 1,428,446 U.S. Census 2025 residential building permits ($378.5B).',
+    keyColumns: ['county_fips', 'state_abbr', 'county_name', 'median_household_income', 'severe_housing_cost_burden_pct', 'homeownership_pct', 'broadband_access_pct', 'child_care_cost_burden_pct', 'permits_2025_total_units', 'permits_2025_valuation_m'],
+  },
+  federalSpending: {
+    id: 'federalSpending',
+    label: '3,222 Counties · USAspending FY2025 Federal Contracts & Grants ($4.07T)',
+    shortLabel: 'USAspending FY2025',
+    filename: 'us_county_federal_spending_2025.csv',
+    publicPath: '/datasets/civic/us_county_federal_spending_2025.csv',
+    rows: 3222,
+    sha256: '618ef5ca2d1ebd32fc6d5a03d2de646207a15251eae0c943a64eda83ad3bd4c8',
+    parquetFilename: 'us_county_federal_spending_2025.parquet',
+    parquetPath: '/datasets/civic/us_county_federal_spending_2025.parquet',
+    parquetSha256: 'ae0687eae398c2c89546a25418792005597902a5d76ff553f140d8e336d61206',
+    primaryMetricCol: 'fy2025_contracts_m',
+    description: 'U.S. Treasury USAspending.gov FY2024-FY2025 county place-of-performance breakdown separating $709.5B federal contracts and $313.2B grants from $4.07T total obligations.',
+    keyColumns: ['county_fips', 'state_abbr', 'county_name', 'population', 'fy2025_total_obligations_m', 'fy2025_per_capita', 'fy2025_grants_m', 'fy2025_contracts_m', 'yoy_spending_change_pct'],
+  },
 };
 
 export const CURATED_PIPE_STORY_STARTERS: CuratedPipeStoryStarter[] = [
   {
-    id: 'ms-nc-cvap-moe-outliers',
-    title: 'MS vs. NC 100%+ CVAP & Migration Outliers',
-    subtitle: 'Join 2026 state voter rolls against Census 90% MOE bounds & net domestic migration across 182 counties.',
-    pipeSlug: 'marigoldinsights',
-    pipeLabel: 'pipe/marigoldinsights',
-    pipeUrl: 'https://pipes.pink/explore/marigoldinsights',
-    datasetId: 'msNcBenchmarks',
-    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(marigold_active_to_cvap_pct, 2) AS y, cvap_2024, marigold_active_2026, net_domestic_mig_2020_2024 FROM data_file WHERE exceeds_cvap_moe_flag = 1 OR marigold_active_to_cvap_pct > 95 ORDER BY y DESC LIMIT 12",
-    chartType: 'bar',
-    xKey: 'x',
-    yKey: 'y',
-    chartTitle: 'Active Voters as % of Census CVAP (Top MS & NC Counties)',
-    hookTitle: 'Mississippi vs. North Carolina: Growth Lag vs. Out-Migration Roll Inertia',
-    hookNarrative: '<p>Cross-referencing <strong>182 counties</strong> in DuckDB-Wasm isolates two opposite demographic forces behind 100%+ registration ratios. North Carolina logs only <strong>1</strong> county above its upper 90% CVAP margin of error—coastal <strong>Brunswick County (106.08%)</strong> fueled by <strong>+33,821</strong> net domestic in-migrants—whereas Mississippi logs <strong>7</strong> counties led by <strong>Humphreys (116.01%)</strong> and <strong>Hinds (100.25%)</strong> despite net domestic out-migration (<strong>-17,670</strong> in Hinds).</p>',
-    antithesisNarrative: '<p>Five-year American Community Survey (ACS) CVAP tables pool 60 monthly interviews and carry wider 90% margins of error in rural counties. Under NVRA Section 8 waiting rules, departed residents in inactive/confirmation queues legitimately remain counted across two federal general cycles—meaning high ratios alone never establish unlawful casting.</p>',
-    synthesisNarrative: '<p>Combine Census <code>net_domestic_mig_2020_2024</code> with EAVS <code>A10a</code> confirmation mailings to route clerk budgets accurately: add precinct capacity in high-growth NC coastal counties and trigger overdue confirmation sweeps in declining Delta counties. Read the full canon on <a href="https://pipes.pink/explore/marigoldinsights" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/marigoldinsights</a>.</p>',
-  },
-  {
-    id: 'national-eavs-removals-notices',
-    title: 'EAVS 2024 List Maintenance & Undeliverable Mail',
-    subtitle: 'Rank top U.S. counties by NVRA Section 8 voter removals (A12a) & confirmation notices (A10a) across 3,222 counties.',
+    id: 'fhwa-poor-bridges-daily-commuters',
+    category: 'infrastructure',
+    title: '163.8M Daily Crossings Over Structurally Deficient Bridges',
+    subtitle: 'Rank U.S. counties by daily commuter traffic (ADT) crossing poor-condition bridges in the 2025 FHWA National Bridge Inventory.',
     pipeSlug: 'civic-data-benchmarks',
     pipeLabel: 'pipe/civic-data-benchmarks',
     pipeUrl: 'https://pipes.pink/explore/civic-data-benchmarks',
-    datasetId: 'usCountyAtlas',
-    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(eavs_removals_total AS BIGINT) AS y, eavs_confirmation_notices, eavs_mail_undeliverable FROM data_file WHERE eavs_removals_total > 0 ORDER BY eavs_removals_total DESC LIMIT 12",
+    datasetId: 'bridgesInfrastructure',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(poor_bridge_daily_traffic AS BIGINT) AS y, poor_bridges, total_bridges, poor_bridge_pct FROM data_file WHERE poor_bridge_daily_traffic > 0 ORDER BY y DESC LIMIT 10",
     chartType: 'bar',
     xKey: 'x',
     yKey: 'y',
-    chartTitle: 'Top U.S. Counties by 2024 EAVS Voter Removals (A12a)',
-    hookTitle: '20.02 Million Removals and 35.32 Million Confirmation Notices Nationwide',
-    hookNarrative: '<p>Analyzing the Feb 2026 U.S. EAC 2024 EAVS V2.0 release across <strong>3,222 U.S. counties</strong> shows local boards processed <strong>20,021,606</strong> statutory removals (<code>A12a</code>), mailed <strong>35,328,942</strong> Section 8 confirmation notices (<code>A10a</code>), and tracked <strong>915,949</strong> undeliverable mail ballots out of <strong>66,149,059</strong> transmitted alongside <strong>13,988,011</strong> Census 2020-2024 deaths.</p>',
-    antithesisNarrative: '<p>Unfiltered EAVS downloads embed negative sentinel flags (<code>-99</code>, <code>-88</code>, <code>-77</code>) and split New England and Wisconsin jurisdictions across 3,334 sub-county municipal rows. Summing raw CSV files without sentinel sanitization and California 10-digit FIPS zero-padding distorts state comparisons immediately.</p>',
-    synthesisNarrative: '<p>Marigold normalizes sentinels and rolls all 6,461 EAVS jurisdictions cleanly onto 5-digit <code>county_fips</code> join keys inside local browser SQL. Inspect EAVS schema notes and methodology on <a href="https://pipes.pink/explore/civic-data-benchmarks" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/civic-data-benchmarks</a>.</p>',
+    unitLabel: 'Daily Crossings (ADT)',
+    sourceLine: 'Source: U.S. DOT FHWA 2025 National Bridge Inventory (624,167 bridges)',
+    chartTitle: 'Daily Vehicle Crossings Over Poor-Condition Bridges (Top 10 U.S. Counties)',
+    hookTitle: '163.8 Million Daily Crossings Happen on 41,677 Poor-Condition Bridges',
+    hookNarrative: '<p>Rolling up all <strong>624,167 inspected bridges</strong> in the 2025 FHWA National Bridge Inventory across <strong>3,214 U.S. counties</strong> shows <strong>41,677 bridges (6.68%)</strong> rated in poor structural condition—carrying <strong>163,818,109 daily vehicle crossings</strong>. Exposure is hyper-concentrated in major commuter corridors led by <strong>Cook County, IL (6.59M daily crossings across 246 poor bridges)</strong>, <strong>Los Angeles County, CA (3.69M across 94)</strong>, and <strong>Middlesex County, MA (3.09M across 91)</strong>, while rural Iowa counties like <strong>Marshall (42.9% poor)</strong> face the steepest structural backlog by share.</p>',
+    antithesisNarrative: '<p>A Federal Highway Administration "Poor" rating indicates advanced deterioration in the deck, superstructure, or substructure requiring prioritized repair or load posting—not imminent collapse. High daily traffic totals also mirror metropolitan highway throughput, so comparing raw crossings alongside county <code>poor_bridge_pct</code> distinguishes metro bottlenecks from rural maintenance deserts.</p>',
+    synthesisNarrative: '<p>Join FHWA <code>poor_bridge_daily_traffic</code> and <code>bridges_over_50_pct</code> against USAspending FY2025 federal grant inflows to audit whether federal infrastructure dollars are actually tracking commuter risk. Look up any county on <a href="/county" class="underline text-amber-800">Marigold County Scorecard</a> or inspect methods on <a href="https://pipes.pink/explore/civic-data-benchmarks" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/civic-data-benchmarks</a>.</p>',
   },
   {
-    id: 'openfema-helene-washoe-continuity',
-    title: 'OpenFEMA Disaster Stress Test & Hurricane Helene',
-    subtitle: 'Compare 3,210 FEMA-impacted counties on 2020-to-2024 certified turnout resilience & mail delivery.',
-    pipeSlug: 'disaster-continuity',
-    pipeLabel: 'pipe/disaster-continuity',
-    pipeUrl: 'https://pipes.pink/explore/disaster-continuity',
-    datasetId: 'femaContinuity',
-    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(fema_disasters_2020_2026 AS BIGINT) AS y, fema_2024_election_year_disasters, turnout_change_2020_to_2024_pct FROM data_file WHERE fema_disasters_2020_2026 > 0 ORDER BY y DESC LIMIT 12",
+    id: 'census-2025-housing-construction-boom',
+    category: 'infrastructure',
+    title: '1.43 Million New Homes Permitted in 2025: Where America Builds',
+    subtitle: 'Compare 3,152 counties on 2025 residential building permits, multi-family share, and $378.5B construction valuation.',
+    pipeSlug: 'fiscal-migration',
+    pipeLabel: 'pipe/fiscal-migration',
+    pipeUrl: 'https://pipes.pink/explore/fiscal-migration',
+    datasetId: 'housingEconomy',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(permits_2025_total_units AS BIGINT) AS y, permits_2025_valuation_m, severe_housing_cost_burden_pct, median_household_income FROM data_file WHERE permits_2025_total_units > 0 ORDER BY y DESC LIMIT 10",
     chartType: 'bar',
     xKey: 'x',
     yKey: 'y',
-    chartTitle: 'Highest Cumulative FEMA Disaster Declarations (2020-2026)',
-    hookTitle: 'Washoe NV (+4.60% Across 21 Events) & Hurricane Helene DR-4827-NC Resilience',
-    hookNarrative: '<p>Joining <strong>19,551</strong> OpenFEMA disaster rows across <strong>3,210</strong> counties reveals stark operational contrast: wildfire-impacted <strong>Washoe County, NV</strong> endured <strong>21</strong> federal declarations (<strong>5</strong> in 2024) yet expanded certified turnout by <strong>+4.60%</strong>, whereas heavily declared Louisiana parishes (<strong>Lafourche 20</strong>, <strong>E. Baton Rouge 19</strong>, <strong>Jefferson 19</strong>, <strong>Orleans 19</strong>) contracted <strong>-5.60% to -10.51%</strong>. Separately, <strong>39 DR-4827-NC Helene counties</strong> increased certified votes from <strong>2,338,633</strong> (2020) to <strong>2,396,685</strong> (2024).</p>',
-    antithesisNarrative: '<p>Declaration counts mix broad administrative emergencies and Fire Management Assistance Grants (FMAGs) with catastrophic coastal storm surges, and Louisiana turnout drops also reflect multi-year post-storm resident out-migration shrinking local voting-age populations.</p>',
-    synthesisNarrative: '<p>Universal mail redundancies and pre-authorized emergency polling hubs protect turnout stability when infrastructure fails. Explore offline continuity checklists on <a href="https://pipes.pink/explore/disaster-continuity" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/disaster-continuity</a>.</p>',
+    unitLabel: 'Housing Units Permitted (2025)',
+    sourceLine: 'Source: U.S. Census Bureau 2025 Building Permits Survey & CHR 2025',
+    chartTitle: 'Top U.S. Counties by Residential Housing Units Permitted in 2025',
+    hookTitle: 'Just 5 Sunbelt & Metro Counties Permitted Over 120,000 New Homes in 2025',
+    hookNarrative: '<p>U.S. Census 2025 county permit filings log <strong>1,428,446 new residential units ($378.53B valuation)</strong> nationwide, with supply heavily concentrated in high-growth Sunbelt metros: <strong>Maricopa County, AZ (31,651 units · $8.52B)</strong>, <strong>Harris County, TX (30,909 · $7.65B)</strong>, <strong>Los Angeles County, CA (22,250 · $4.57B)</strong>, <strong>Collin County, TX (19,082 · $4.75B)</strong>, and <strong>Miami-Dade County, FL (16,535 · $4.73B)</strong>.</p>',
+    antithesisNarrative: '<p>Annual building permits measure authorized starts rather than completed move-ins, and large consolidated county geographies (like Maricopa or Harris) naturally register higher raw totals than fragmented Northeast counties. Measuring permits per 1,000 residents alongside <code>severe_housing_cost_burden_pct</code> reveals where supply is actually easing rent pressure.</p>',
+    synthesisNarrative: '<p>Pair Census building permits with IRS household income inflows and severe housing cost burden to separate metros building their way out of inflation from constrained supply markets. Check your county on <a href="/county" class="underline text-amber-800">Marigold County Scorecard</a>.</p>',
   },
   {
-    id: 'nvra-removals-vs-notices-nc-ms',
-    title: 'NVRA Section 8 List Velocity in MS & NC',
-    subtitle: 'Inspect EAVS A12a removals alongside A10a notices, Census deaths & Priority Scores across 182 counties.',
-    pipeSlug: 'election-integrity',
-    pipeLabel: 'pipe/election-integrity',
-    pipeUrl: 'https://pipes.pink/explore/election-integrity',
-    datasetId: 'msNcBenchmarks',
-    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(eavs_2024_removals AS BIGINT) AS y, eavs_2024_notices, deaths_2020_2024 FROM data_file WHERE eavs_2024_removals > 0 ORDER BY y DESC LIMIT 12",
+    id: 'housing-cost-burden-vs-income',
+    category: 'economy',
+    title: 'Severe Housing Cost Burden Across 3,152 U.S. Counties',
+    subtitle: 'Isolate counties where the highest share of households spend 50%+ of income on housing alongside median income & broadband.',
+    pipeSlug: 'fiscal-migration',
+    pipeLabel: 'pipe/fiscal-migration',
+    pipeUrl: 'https://pipes.pink/explore/fiscal-migration',
+    datasetId: 'housingEconomy',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(CAST(severe_housing_cost_burden_pct AS DOUBLE), 2) AS y, median_household_income, homeownership_pct, broadband_access_pct FROM data_file WHERE severe_housing_cost_burden_pct IS NOT NULL AND permits_2025_total_units >= 50 ORDER BY y DESC LIMIT 10",
     chartType: 'bar',
     xKey: 'x',
     yKey: 'y',
-    chartTitle: 'Top MS & NC Counties by 2024 EAVS Voter Removals',
-    hookTitle: 'Why North Carolina Cleared 971,554 Removals vs. Mississippi 148,200',
-    hookNarrative: '<p>Benchmarking list maintenance velocity under <strong>52 U.S.C. 20507</strong> shows North Carolina issued <strong>707,618</strong> confirmation notices and executed <strong>971,554</strong> removals—led by <strong>Mecklenburg (122,082 removals; 88,480 notices; 31,883 deaths)</strong>, <strong>Wake (104,164 removals)</strong>, and <strong>Guilford (50,218 removals)</strong>—compared with <strong>100,185 notices</strong> and <strong>148,200 removals</strong> across Mississippi\'s 82 counties.</p>',
-    antithesisNarrative: '<p>High raw removal volume does not automatically measure administrative fairness without checking Section C undeliverable rates and Section E provisional rejections, while vital-record deaths include non-registrants and minors inside county population denominators.</p>',
-    synthesisNarrative: '<p>Pair Section 8 notice cadence with provisional cure outcomes and Census vital baselines locally inside DuckDB-Wasm. Read full statutory essays on <a href="https://pipes.pink/explore/election-integrity" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/election-integrity</a>.</p>',
+    unitLabel: 'Severe Housing Burden (%)',
+    sourceLine: 'Source: County Health Rankings 2025 (Census ACS 5-Year)',
+    chartTitle: 'Households Spending 50%+ of Income on Housing (Active-Market Counties)',
+    hookTitle: 'In America’s Most Strained Counties, Nearly 1 in 3 Households Spend Half Their Income on Shelter',
+    hookNarrative: '<p>Across <strong>3,152 U.S. counties</strong>, severe housing cost burden (households paying <strong>50% or more</strong> of gross income on housing) spikes at both urban and rural extremes—led by <strong>Bronx County, NY (31.19% · $46,894 median income)</strong>, <strong>East Carroll Parish, LA (28.34% · $34,604)</strong>, and <strong>Tunica County, MS (26.89% · $39,659)</strong>, alongside major coastal metros where permit volume lags household demand.</p>',
+    antithesisNarrative: '<p>ACS 5-year housing burden rates reflect both high coastal rents and low rural cash incomes, and exclude non-cash housing vouchers or student family support in college towns. Filtering by <code>permits_2025_total_units</code> and comparing against <code>child_care_cost_burden_pct</code> separates college-county artifacts from structural affordability crunches.</p>',
+    synthesisNarrative: '<p>Local housing policy debates stall on anecdotes; county-level burden, homeownership, and permit-velocity ratios make the supply gap visible in one chart. Explore fiscal housing briefs on <a href="https://pipes.pink/explore/fiscal-migration" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/fiscal-migration</a>.</p>',
   },
   {
-    id: 'public-health-disability-hospital-deserts',
-    title: 'Disability, Transport Barriers & Hospital Deserts',
-    subtitle: 'Join CDC PLACES 2024 Empirical Bayes rates, HHS acute hospital counts, and NCHS mortality across 3,143 counties.',
-    pipeSlug: 'public-health-benchmarks',
-    pipeLabel: 'pipe/public-health-benchmarks',
-    pipeUrl: 'https://pipes.pink/explore/public-health-benchmarks',
-    datasetId: 'publicHealthAccess',
-    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(eb_smoothed_disability_pct, 2) AS y, lack_transport_adj_prev, hhs_hospitals_count, hospital_desert_flag FROM data_file WHERE eb_smoothed_disability_pct IS NOT NULL ORDER BY civic_health_barrier_z DESC LIMIT 12",
+    id: 'usaspending-fy25-federal-grants-contracts',
+    category: 'economy',
+    title: 'Follow the $709B in FY2025 Federal Contracts by County',
+    subtitle: 'Map U.S. Treasury place-of-performance federal contracts ($709.5B) & grants ($313.2B) across 3,222 counties.',
+    pipeSlug: 'civic-data-benchmarks',
+    pipeLabel: 'pipe/civic-data-benchmarks',
+    pipeUrl: 'https://pipes.pink/explore/civic-data-benchmarks',
+    datasetId: 'federalSpending',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(CAST(fy2025_contracts_m AS DOUBLE), 1) AS y, fy2025_grants_m, fy2025_per_capita, population FROM data_file WHERE fy2025_contracts_m > 0 ORDER BY y DESC LIMIT 10",
     chartType: 'bar',
     xKey: 'x',
     yKey: 'y',
-    chartTitle: 'Empirical Bayes Smoothed Disability Prevalence (%) in Top Barrier Counties',
-    hookTitle: '659 U.S. Hospital Deserts & Why Physical Access Shapes Civic Continuity',
-    hookNarrative: '<p>Joining CDC PLACES 2024 across <strong>3,143 counties</strong> with <strong>6,732 HHS acute hospitals</strong> reveals <strong>659 hospital-desert counties</strong> nationwide—including <strong>8</strong> in Mississippi and <strong>18</strong> in North Carolina. Mississippi averages <strong>39.00%</strong> age-adjusted disability and <strong>14.28%</strong> transportation barriers, led by hospital-desert <strong>Humphreys County (46.04% EB-smoothed disability; 23.00% lack transportation; 11 FEMA disasters)</strong>, while North Carolina averages <strong>33.35%</strong> led by <strong>Robeson County (41.15% EB-smoothed; 43.03 NCHS drug mortality rate; 1,167 provisional ballots)</strong>.</p>',
-    antithesisNarrative: '<p>CDC PLACES relies on Behavioral Risk Factor Surveillance System (BRFSS) small-area multilevel regression rather than direct clinical censuses in every county, and HHS facility files count acute inpatient hubs without indexing freestanding rural clinics across neighboring county lines.</p>',
-    synthesisNarrative: '<p>Use Empirical Bayes shrinkage and hospital-desert overlays to pre-position mobile polling, accessible curb-side assistance, and emergency medical capacity before November storms. Read the methodology on <a href="https://pipes.pink/explore/public-health-benchmarks" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/public-health-benchmarks</a>.</p>',
+    unitLabel: 'FY2025 Federal Contracts ($M)',
+    sourceLine: 'Source: U.S. Treasury USAspending.gov FY2025 Place-of-Performance API',
+    chartTitle: 'Top U.S. Counties by FY2025 Federal Contract Obligations ($ Millions)',
+    hookTitle: 'Where $709.5 Billion in FY2025 Federal Contracts Actually Landed',
+    hookNarrative: '<p>U.S. Treasury USAspending.gov place-of-performance records across <strong>3,222 counties</strong> track <strong>$4,072.6B</strong> in total FY2025 federal obligations—including <strong>$709.46B in direct federal contracts</strong> and <strong>$313.17B in federal grants</strong>. Separating discretionary contracts and grants from total obligations reveals the exact defense, aerospace, and research hubs capturing the lion’s share of federal procurement.</p>',
+    antithesisNarrative: '<p>Raw total federal obligations in USAspending can appear artificially huge in counties hosting Medicare/Medicaid administrative fiscal intermediaries (such as Hennepin MN, Marion IN, or Cumberland PA), because pass-through benefit payments are logged at the payer’s headquarters. Isolating <code>fy2025_contracts_m</code> and <code>fy2025_grants_m</code> eliminates that distortion.</p>',
+    synthesisNarrative: '<p>Cross-reference county federal grants and contracts with FHWA bridge conditions and Census median income to see where federal tax inflows reinforce thriving hubs versus underserved rural counties. Look up any county on <a href="/county" class="underline text-amber-800">Marigold County Scorecard</a>.</p>',
   },
   {
     id: 'irs-agi-migration-fdic-deposits',
+    category: 'economy',
     title: 'IRS Net AGI Migration & FDIC County Banking Capacity',
     subtitle: 'Track Form 1040 household tax-base flows alongside 76,727 FDIC branches ($17.40T deposits) across 3,219 counties.',
     pipeSlug: 'fiscal-migration',
     pipeLabel: 'pipe/fiscal-migration',
     pipeUrl: 'https://pipes.pink/explore/fiscal-migration',
     datasetId: 'irsFdicFiscal',
-    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(irs_net_agi_millions, 2) AS y, irs_net_returns, fdic_branches_2024, fdic_deposits_millions_2024 FROM data_file WHERE state_abbr IN ('MS', 'NC') AND irs_net_agi_millions IS NOT NULL ORDER BY irs_net_agi_millions DESC LIMIT 12",
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(irs_net_agi_millions, 2) AS y, irs_net_returns, fdic_branches_2024, fdic_deposits_millions_2024 FROM data_file WHERE irs_net_agi_millions IS NOT NULL ORDER BY irs_net_agi_millions DESC LIMIT 10",
     chartType: 'bar',
     xKey: 'x',
     yKey: 'y',
-    chartTitle: 'IRS 2022-2023 Net Adjusted Gross Income Migration ($M) — NC & MS Leaders',
-    hookTitle: '+$3.90B Income Inflow in North Carolina vs. -$133.79M Outflow in Hinds MS',
-    hookNarrative: '<p>IRS Statistics of Income (SOI) 2022-2023 return matching shows North Carolina gained <strong>+39,207 net tax returns</strong> and <strong>+$3,898.23M net AGI</strong>—led by coastal <strong>Brunswick County (+3,474 returns; +$502.07M AGI; 99.61% EAVS active/CVAP)</strong> and <strong>Wake County (+$363.56M AGI)</strong>—while Mississippi lost <strong>-3,094 returns</strong> (<strong>-$133.79M</strong> in <strong>Hinds County</strong> alone). Matched against <strong>76,727 FDIC branches</strong>, North Carolina holds <strong>$693.32B</strong> in deposits versus <strong>$77.82B</strong> across Mississippi and <strong>38</strong> banking-desert counties nationwide.</p>',
+    unitLabel: 'IRS Net AGI Inflow ($M)',
+    sourceLine: 'Source: IRS SOI 2022-2023 Migration & FDIC 2024 Summary of Deposits',
+    chartTitle: 'Top U.S. Counties by IRS Net Adjusted Gross Income Inflow ($ Millions)',
+    hookTitle: 'Where Household Tax Base Is Flowing Across 3,219 U.S. Counties',
+    hookNarrative: '<p>IRS Statistics of Income (SOI) 2022-2023 return matching joined against <strong>76,727 FDIC bank branches ($17.40T deposits)</strong> maps where American household wealth is relocating in real time—showing North Carolina gaining <strong>+$3,898.23M net AGI (+39,207 net returns)</strong> led by <strong>Brunswick County (+$502.07M)</strong> and <strong>Wake County (+$363.56M)</strong>, while <strong>38 U.S. counties</strong> operate as complete FDIC banking deserts.</p>',
     antithesisNarrative: '<p>IRS migration totals capture tax filers claiming the same SSN across consecutive filing years, under-representing non-filers, institutional college populations, and within-year moves occurring after April filing deadlines.</p>',
-    synthesisNarrative: '<p>Pair IRS annual return migration with FDIC branch deposits and Census 5-year CVAP to audit whether rising voter ratios reflect affluent taxpayer arrivals or unpurged departures. Explore fiscal briefs on <a href="https://pipes.pink/explore/fiscal-migration" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/fiscal-migration</a>.</p>',
+    synthesisNarrative: '<p>Pair IRS annual return migration with FDIC branch deposits and 2025 Census building permits to measure real local fiscal momentum. Explore fiscal briefs on <a href="https://pipes.pink/explore/fiscal-migration" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/fiscal-migration</a>.</p>',
+  },
+  {
+    id: 'public-health-disability-hospital-deserts',
+    category: 'health-disasters',
+    title: '659 Hospital Deserts, Disability & Transport Barriers',
+    subtitle: 'Join CDC PLACES 2024 Empirical Bayes rates, HHS acute hospital counts, and NCHS mortality across 3,143 counties.',
+    pipeSlug: 'public-health-benchmarks',
+    pipeLabel: 'pipe/public-health-benchmarks',
+    pipeUrl: 'https://pipes.pink/explore/public-health-benchmarks',
+    datasetId: 'publicHealthAccess',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(eb_smoothed_disability_pct, 2) AS y, lack_transport_adj_prev, hhs_hospitals_count, hospital_desert_flag FROM data_file WHERE eb_smoothed_disability_pct IS NOT NULL ORDER BY civic_health_barrier_z DESC LIMIT 10",
+    chartType: 'bar',
+    xKey: 'x',
+    yKey: 'y',
+    unitLabel: 'EB-Smoothed Disability (%)',
+    sourceLine: 'Source: CDC PLACES 2024, HHS Acute Hospitals & CDC NCHS',
+    chartTitle: 'Empirical Bayes Smoothed Disability Prevalence (%) in Top Barrier Counties',
+    hookTitle: '659 U.S. Counties Have Zero Acute Hospitals — Here Is Where Need Peaks',
+    hookNarrative: '<p>Joining CDC PLACES 2024 across <strong>3,143 counties</strong> with <strong>6,732 HHS acute hospitals</strong> reveals <strong>659 hospital-desert counties</strong> nationwide—including <strong>8</strong> in Mississippi and <strong>18</strong> in North Carolina. Mississippi averages <strong>39.00%</strong> age-adjusted disability and <strong>14.28%</strong> transportation barriers, led by hospital-desert <strong>Humphreys County (46.04% EB-smoothed disability; 23.00% lack transportation; 11 FEMA disasters)</strong>, while North Carolina averages <strong>33.35%</strong> led by <strong>Robeson County (41.15% EB-smoothed; 43.03 NCHS drug mortality rate)</strong>.</p>',
+    antithesisNarrative: '<p>CDC PLACES relies on Behavioral Risk Factor Surveillance System (BRFSS) small-area multilevel regression rather than direct clinical censuses in every county, and HHS facility files count acute inpatient hubs without indexing freestanding rural clinics across neighboring county lines.</p>',
+    synthesisNarrative: '<p>Use Empirical Bayes shrinkage and hospital-desert overlays to target mobile clinics, transit investment, and emergency medical capacity where barriers compound. Read the methodology on <a href="https://pipes.pink/explore/public-health-benchmarks" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/public-health-benchmarks</a>.</p>',
+  },
+  {
+    id: 'openfema-helene-washoe-continuity',
+    category: 'health-disasters',
+    title: 'OpenFEMA Disaster Exposure (2020–2026) Across 3,210 Counties',
+    subtitle: 'Track 19,551 federal disaster declarations across wildfire, hurricane, and coastal stress corridors.',
+    pipeSlug: 'disaster-continuity',
+    pipeLabel: 'pipe/disaster-continuity',
+    pipeUrl: 'https://pipes.pink/explore/disaster-continuity',
+    datasetId: 'femaContinuity',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(fema_disasters_2020_2026 AS BIGINT) AS y, fema_2024_election_year_disasters, turnout_change_2020_to_2024_pct FROM data_file WHERE fema_disasters_2020_2026 > 0 ORDER BY y DESC LIMIT 10",
+    chartType: 'bar',
+    xKey: 'x',
+    yKey: 'y',
+    unitLabel: 'FEMA Declarations (2020–2026)',
+    sourceLine: 'Source: OpenFEMA DisasterDeclarationsSummaries v2 (19,551 records)',
+    chartTitle: 'Highest Cumulative FEMA Disaster Declarations by County (2020–2026)',
+    hookTitle: 'Washoe NV (21 Declarations) & Gulf Coast Parishes Lead U.S. Disaster Frequency',
+    hookNarrative: '<p>Joining <strong>19,551</strong> OpenFEMA disaster rows across <strong>3,210</strong> counties reveals intense geographic clustering: wildfire-impacted <strong>Washoe County, NV</strong> endured <strong>21</strong> federal declarations (<strong>5</strong> in 2024 alone), alongside repeatedly struck Louisiana parishes (<strong>Lafourche 20</strong>, <strong>E. Baton Rouge 19</strong>, <strong>Jefferson 19</strong>, <strong>Orleans 19</strong>) and <strong>39 Hurricane Helene DR-4827-NC</strong> western North Carolina counties.</p>',
+    antithesisNarrative: '<p>Declaration counts mix broad administrative emergencies and Fire Management Assistance Grants (FMAGs) with catastrophic coastal storm surges, so comparing declaration counts alongside USAspending disaster grants and IRS migration captures true long-term community impact.</p>',
+    synthesisNarrative: '<p>Overlay repeat FEMA disaster zones with bridge condition and hospital deserts to pinpoint counties facing compounding infrastructure fragility. Explore resilience checklists on <a href="https://pipes.pink/explore/disaster-continuity" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/disaster-continuity</a>.</p>',
+  },
+  {
+    id: 'ms-nc-cvap-moe-outliers',
+    category: 'elections',
+    title: 'MS vs. NC 100%+ CVAP & Migration Outliers',
+    subtitle: 'Join 2026 state voter rolls against Census 90% MOE bounds & net domestic migration across 182 counties.',
+    pipeSlug: 'marigoldinsights',
+    pipeLabel: 'pipe/marigoldinsights',
+    pipeUrl: 'https://pipes.pink/explore/marigoldinsights',
+    datasetId: 'msNcBenchmarks',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, ROUND(marigold_active_to_cvap_pct, 2) AS y, cvap_2024, marigold_active_2026, net_domestic_mig_2020_2024 FROM data_file WHERE exceeds_cvap_moe_flag = 1 OR marigold_active_to_cvap_pct > 95 ORDER BY y DESC LIMIT 10",
+    chartType: 'bar',
+    xKey: 'x',
+    yKey: 'y',
+    unitLabel: 'Active Voters / CVAP (%)',
+    sourceLine: 'Source: U.S. Census 2020-2024 CVAP & MS/NC 2026 County Benchmarks',
+    chartTitle: 'Active Voters as % of Census CVAP (Top MS & NC Counties)',
+    hookTitle: 'Mississippi vs. North Carolina: Growth Lag vs. Out-Migration Roll Inertia',
+    hookNarrative: '<p>Cross-referencing <strong>182 counties</strong> in DuckDB-Wasm isolates two opposite demographic forces behind 100%+ registration ratios. North Carolina logs only <strong>1</strong> county above its upper 90% CVAP margin of error—coastal <strong>Brunswick County (106.08%)</strong> fueled by <strong>+33,821</strong> net domestic in-migrants—whereas Mississippi logs <strong>7</strong> counties led by <strong>Humphreys (116.01%)</strong> and <strong>Hinds (100.25%)</strong> despite net domestic out-migration (<strong>-17,670</strong> in Hinds).</p>',
+    antithesisNarrative: '<p>Five-year American Community Survey (ACS) CVAP tables pool 60 monthly interviews and carry wider 90% margins of error in rural counties. Under NVRA Section 8 waiting rules, departed residents in inactive/confirmation queues legitimately remain counted across two federal general cycles—meaning high ratios alone never establish unlawful casting.</p>',
+    synthesisNarrative: '<p>Combine Census <code>net_domestic_mig_2020_2024</code> with EAVS <code>A10a</code> confirmation mailings to route clerk budgets accurately. Read the full canon on <a href="https://pipes.pink/explore/marigoldinsights" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/marigoldinsights</a>.</p>',
+  },
+  {
+    id: 'national-eavs-removals-notices',
+    category: 'elections',
+    title: 'EAVS 2024 List Maintenance & Undeliverable Mail',
+    subtitle: 'Rank top U.S. counties by NVRA Section 8 voter removals (A12a) & confirmation notices (A10a) across 3,222 counties.',
+    pipeSlug: 'civic-data-benchmarks',
+    pipeLabel: 'pipe/civic-data-benchmarks',
+    pipeUrl: 'https://pipes.pink/explore/civic-data-benchmarks',
+    datasetId: 'usCountyAtlas',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(eavs_removals_total AS BIGINT) AS y, eavs_confirmation_notices, eavs_mail_undeliverable FROM data_file WHERE eavs_removals_total > 0 ORDER BY eavs_removals_total DESC LIMIT 10",
+    chartType: 'bar',
+    xKey: 'x',
+    yKey: 'y',
+    unitLabel: 'EAVS 2024 Removals (A12a)',
+    sourceLine: 'Source: U.S. EAC 2024 EAVS V2.0 (Feb 2026)',
+    chartTitle: 'Top U.S. Counties by 2024 EAVS Voter Removals (A12a)',
+    hookTitle: '20.02 Million Removals and 35.32 Million Confirmation Notices Nationwide',
+    hookNarrative: '<p>Analyzing the Feb 2026 U.S. EAC 2024 EAVS V2.0 release across <strong>3,222 U.S. counties</strong> shows local boards processed <strong>20,021,606</strong> statutory removals (<code>A12a</code>), mailed <strong>35,328,942</strong> Section 8 confirmation notices (<code>A10a</code>), and tracked <strong>915,949</strong> undeliverable mail ballots out of <strong>66,149,059</strong> transmitted alongside <strong>13,988,011</strong> Census 2020-2024 deaths.</p>',
+    antithesisNarrative: '<p>Unfiltered EAVS downloads embed negative sentinel flags (<code>-99</code>, <code>-88</code>, <code>-77</code>) and split New England and Wisconsin jurisdictions across 3,334 sub-county municipal rows. Summing raw CSV files without sentinel sanitization and California 10-digit FIPS zero-padding distorts state comparisons immediately.</p>',
+    synthesisNarrative: '<p>Marigold normalizes sentinels and rolls all 6,461 EAVS jurisdictions cleanly onto 5-digit <code>county_fips</code> join keys inside local browser SQL. Inspect EAVS schema notes on <a href="https://pipes.pink/explore/civic-data-benchmarks" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/civic-data-benchmarks</a>.</p>',
+  },
+  {
+    id: 'nvra-removals-vs-notices-nc-ms',
+    category: 'elections',
+    title: 'NVRA Section 8 List Velocity in MS & NC',
+    subtitle: 'Inspect EAVS A12a removals alongside A10a notices, Census deaths & Priority Scores across 182 counties.',
+    pipeSlug: 'election-integrity',
+    pipeLabel: 'pipe/election-integrity',
+    pipeUrl: 'https://pipes.pink/explore/election-integrity',
+    datasetId: 'msNcBenchmarks',
+    sql: "SELECT (county_name || ', ' || state_abbr) AS x, CAST(eavs_2024_removals AS BIGINT) AS y, eavs_2024_notices, deaths_2020_2024 FROM data_file WHERE eavs_2024_removals > 0 ORDER BY y DESC LIMIT 10",
+    chartType: 'bar',
+    xKey: 'x',
+    yKey: 'y',
+    unitLabel: 'EAVS 2024 Removals',
+    sourceLine: 'Source: U.S. EAC 2024 EAVS & Census PopEst 2020-2024',
+    chartTitle: 'Top MS & NC Counties by 2024 EAVS Voter Removals',
+    hookTitle: 'Why North Carolina Cleared 971,554 Removals vs. Mississippi 148,200',
+    hookNarrative: '<p>Benchmarking list maintenance velocity under <strong>52 U.S.C. 20507</strong> shows North Carolina issued <strong>707,618</strong> confirmation notices and executed <strong>971,554</strong> removals—led by <strong>Mecklenburg (122,082 removals; 88,480 notices; 31,883 deaths)</strong>, <strong>Wake (104,164 removals)</strong>, and <strong>Guilford (50,218 removals)</strong>—compared with <strong>100,185 notices</strong> and <strong>148,200 removals</strong> across Mississippi\'s 82 counties.</p>',
+    antithesisNarrative: '<p>High raw removal volume does not automatically measure administrative fairness without checking Section C undeliverable rates and Section E provisional rejections, while vital-record deaths include non-registrants and minors inside county population denominators.</p>',
+    synthesisNarrative: '<p>Pair Section 8 notice cadence with provisional cure outcomes and Census vital baselines locally inside DuckDB-Wasm. Read full statutory essays on <a href="https://pipes.pink/explore/election-integrity" target="_blank" rel="noopener noreferrer" class="underline text-amber-800">pipe/election-integrity</a>.</p>',
   },
 ];
 
 export function resolvePublicDatasetForWebHunt(query: string): MountablePublicDataset {
   const q = (query || '').toLowerCase();
+  if (/\b(bridge|bridges|fhwa|nbi|highway|road|infrastructure|commuter|traffic|adt|deficient)\b/.test(q)) {
+    return PUBLIC_CIVIC_DATASETS.bridgesInfrastructure;
+  }
+  if (/\b(housing|rent|homeownership|permit|permits|construction|broadband|internet|child care|childcare|school funding|air pollution|pm25|poverty|unemployment|affordability)\b/.test(q)) {
+    return PUBLIC_CIVIC_DATASETS.housingEconomy;
+  }
+  if (/\b(usaspending|federal spending|grant|grants|contract|contracts|obligation|treasury|per capita spending|procurement)\b/.test(q)) {
+    return PUBLIC_CIVIC_DATASETS.federalSpending;
+  }
   if (/\b(health|hospital|disability|mobility|diabetes|hypertension|uninsured|mortality|overdose|transport|cdc|places|hhs|nchs)\b/.test(q)) {
     return PUBLIC_CIVIC_DATASETS.publicHealthAccess;
   }
@@ -401,5 +614,8 @@ export function resolvePublicDatasetForWebHunt(query: string): MountablePublicDa
   if (/\b(mississippi|north carolina|\bms\b|\bnc\b|brunswick|hinds|humphreys|mecklenburg|wake|yazoo|comparison)\b/.test(q)) {
     return PUBLIC_CIVIC_DATASETS.msNcBenchmarks;
   }
-  return PUBLIC_CIVIC_DATASETS.usCountyAtlas;
+  if (/\b(eavs|cvap|voter|registration|removal|ballot|nvra|notice)\b/.test(q)) {
+    return PUBLIC_CIVIC_DATASETS.usCountyAtlas;
+  }
+  return PUBLIC_CIVIC_DATASETS.housingEconomy;
 }

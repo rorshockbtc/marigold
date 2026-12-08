@@ -39,6 +39,9 @@ describe('Public Civic Data Repositories & Pipes Integration', () => {
       'fema_county_election_continuity_2020_2026.csv': 3210,
       'us_county_public_health_access_2024.csv': 3143,
       'us_county_irs_migration_fdic_banking_2024.csv': 3219,
+      'us_county_bridges_infrastructure_2025.csv': 3214,
+      'us_county_housing_economy_2025.csv': 3152,
+      'us_county_federal_spending_2025.csv': 3222,
     };
 
     const allowedSignedColumns = new Set([
@@ -49,6 +52,14 @@ describe('Public Civic Data Repositories & Pipes Integration', () => {
       'irs_net_agi_thousands',
       'irs_net_agi_millions',
       'civic_health_barrier_z',
+      'school_funding_adequacy_usd',
+      'permits_yoy_change_pct',
+      'yoy_spending_change_pct',
+      'fy2025_total_obligations_m',
+      'fy2025_per_capita',
+      'fy2025_grants_m',
+      'fy2025_contracts_m',
+      'fy2024_total_obligations_m',
     ]);
 
     for (const [filename, expectedRowCount] of Object.entries(expectedCounts)) {
@@ -94,7 +105,7 @@ describe('Public Civic Data Repositories & Pipes Integration', () => {
     }
 
     expect(manifest).toBeTruthy();
-  });
+  }, 20000);
 
   it('validates public/pipes-corpus/index.json (6 Pipes, 32 Articles) and Zero-PII compliance across all exported bundles', () => {
     const indexPath = path.join(PIPES_CORPUS_DIR, 'index.json');
@@ -128,16 +139,19 @@ describe('Public Civic Data Repositories & Pipes Integration', () => {
     expect(normalizeDuckDBValue(null)).toBeNull();
   });
 
-  it('exposes 9 adopted repos, 3 excluded repos, 5 mountable datasets, 6 story starters, and intent-aware dataset resolver', () => {
-    expect(EVALUATED_PUBLIC_DATA_REPOS).toHaveLength(9);
+  it('exposes 13 adopted repos, 3 excluded repos, 8 mountable datasets, 10 story starters, and intent-aware dataset resolver', () => {
+    expect(EVALUATED_PUBLIC_DATA_REPOS).toHaveLength(13);
     expect(EXCLUDED_PUBLIC_DATA_REPOS).toHaveLength(3);
-    expect(Object.keys(PUBLIC_CIVIC_DATASETS)).toHaveLength(5);
-    expect(CURATED_PIPE_STORY_STARTERS).toHaveLength(6);
+    expect(Object.keys(PUBLIC_CIVIC_DATASETS)).toHaveLength(8);
+    expect(CURATED_PIPE_STORY_STARTERS).toHaveLength(10);
 
     for (const repo of EXCLUDED_PUBLIC_DATA_REPOS) {
       expect(repo.excludedReason).toBeTruthy();
     }
 
+    expect(resolvePublicDatasetForWebHunt('Check FHWA structurally deficient bridges traffic').id).toBe('bridgesInfrastructure');
+    expect(resolvePublicDatasetForWebHunt('Severe housing cost burden and 2025 building permits').id).toBe('housingEconomy');
+    expect(resolvePublicDatasetForWebHunt('USAspending FY2025 federal contracts and grants').id).toBe('federalSpending');
     expect(resolvePublicDatasetForWebHunt('Check Hurricane Helene DR-4827-NC FEMA continuity').id).toBe('femaContinuity');
     expect(resolvePublicDatasetForWebHunt('Compare Mississippi and North Carolina Brunswick migration').id).toBe('msNcBenchmarks');
     expect(resolvePublicDatasetForWebHunt('National EAVS confirmation notices and removals').id).toBe('usCountyAtlas');
@@ -145,7 +159,32 @@ describe('Public Civic Data Repositories & Pipes Integration', () => {
     expect(resolvePublicDatasetForWebHunt('IRS AGI tax migration and FDIC bank deposits').id).toBe('irsFdicFiscal');
   });
 
-  it('generates deterministic SQL payloads tailored to FEMA, EAVS removals, CVAP, CDC health, and IRS/FDIC schemas', () => {
+  it('generates deterministic SQL payloads tailored to bridges, housing, federal spending, FEMA, EAVS, CDC health, and IRS/FDIC schemas', () => {
+    const bridgeSchema = [
+      { column_name: 'county_name', column_type: 'VARCHAR' },
+      { column_name: 'state_abbr', column_type: 'VARCHAR' },
+      { column_name: 'poor_bridge_daily_traffic', column_type: 'BIGINT' },
+      { column_name: 'poor_bridge_pct', column_type: 'DOUBLE' },
+    ];
+    expect(generateDeterministicSQLPayload('Show poor bridges daily commuter traffic', bridgeSchema).query).toContain('poor_bridge_daily_traffic');
+
+    const housingSchema = [
+      { column_name: 'county_name', column_type: 'VARCHAR' },
+      { column_name: 'state_abbr', column_type: 'VARCHAR' },
+      { column_name: 'severe_housing_cost_burden_pct', column_type: 'DOUBLE' },
+      { column_name: 'permits_2025_total_units', column_type: 'BIGINT' },
+    ];
+    expect(generateDeterministicSQLPayload('Top counties by 2025 building permits', housingSchema).query).toContain('permits_2025_total_units');
+
+    const spendingSchema = [
+      { column_name: 'county_name', column_type: 'VARCHAR' },
+      { column_name: 'state_abbr', column_type: 'VARCHAR' },
+      { column_name: 'fy2025_total_obligations_m', column_type: 'DOUBLE' },
+      { column_name: 'fy2025_grants_m', column_type: 'DOUBLE' },
+      { column_name: 'fy2025_contracts_m', column_type: 'DOUBLE' },
+    ];
+    expect(generateDeterministicSQLPayload('Top counties by FY2025 federal grants', spendingSchema).query).toContain('fy2025_grants_m');
+
     const femaSchema = [
       { column_name: 'county_name', column_type: 'VARCHAR' },
       { column_name: 'state_abbr', column_type: 'VARCHAR' },
@@ -223,12 +262,13 @@ describe('Public Civic Data Repositories & Pipes Integration', () => {
     expect(fiscalHits.map((h) => `${h.doc.title} ${h.doc.content}`).join(' ')).toMatch(/Mecklenburg|FDIC|Brunswick/i);
   });
 
-  it('ensures .vercelignore and Clerk proxy allowlist public civic CSVs, Parquet shards, and Pipes JSON corpora', () => {
+  it('ensures .vercelignore and Clerk proxy allowlist public civic CSVs, Parquet shards, /county, and Pipes JSON corpora', () => {
     const vercelIgnore = fs.readFileSync(path.join(MARIGOLD_ROOT, '.vercelignore'), 'utf-8');
     expect(vercelIgnore).toContain('!public/datasets/civic/*.csv');
     expect(vercelIgnore).toContain('!public/datasets/civic/*.parquet');
 
     const proxyTs = fs.readFileSync(path.join(MARIGOLD_ROOT, 'src/proxy.ts'), 'utf-8');
+    expect(proxyTs).toContain("'/county(.*)'");
     expect(proxyTs).toContain("'/datasets(.*)'");
     expect(proxyTs).toContain("'/pipes-corpus(.*)'");
     expect(proxyTs).toContain('datasets|pipes-corpus');

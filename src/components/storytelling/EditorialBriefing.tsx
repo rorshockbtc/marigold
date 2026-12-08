@@ -17,12 +17,12 @@ export const EditorialBriefing: React.FC<EditorialBriefingProps> = ({ narrative 
   const [imageStyle, setImageStyle] = useState<'banner' | 'glass' | 'hidden'>('banner');
   const [unsplashData, setUnsplashData] = useState<UnsplashData | null>(null);
   const [isFetchingImage, setIsFetchingImage] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const fetchImage = async () => {
     setIsFetchingImage(true);
     try {
-      // Use a generic term related to the application for the query
-      const res = await fetch('/api/unsplash?query=election%20data%20politics');
+      const res = await fetch('/api/unsplash?query=civic%20architecture%20infrastructure%20city');
       const data = await res.json();
       if (data.url) {
         setUnsplashData(data);
@@ -155,11 +155,12 @@ export const EditorialBriefing: React.FC<EditorialBriefingProps> = ({ narrative 
             <button
               onClick={() => {
                 navigator.clipboard.writeText(narrative.replace(/\\n/g, '\n'));
-                alert("Briefing copied to clipboard!");
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
               }}
               className="px-4 py-1.5 bg-[#2D3A34] border border-[#8C9E8C] text-[#E5E5E5] text-xs font-bold rounded-lg hover:bg-opacity-80 transition-colors"
             >
-              Copy Briefing
+              {copied ? 'Copied!' : 'Copy Briefing'}
             </button>
           </div>
         </div>

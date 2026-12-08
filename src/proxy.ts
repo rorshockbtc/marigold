@@ -15,6 +15,7 @@ const isPublicRoute = createRouteMatcher([
   '/explore(.*)',
   '/explore-groups(.*)',
   '/dashboard(.*)',
+  '/county(.*)',
   '/data-prep(.*)',
   '/data-stories(.*)',
   '/playbooks(.*)',

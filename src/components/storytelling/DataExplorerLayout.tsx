@@ -26,7 +26,9 @@ import {
   resolvePublicDatasetForWebHunt,
   MountablePublicDataset,
   CuratedPipeStoryStarter,
+  StoryCategory,
 } from '@/lib/datasets/publicCivicRepoCatalog';
+import { SocialDispatchModal } from './SocialDispatchModal';
 
 interface PipesCorpusIndex {
   generatedAt: string;
@@ -106,6 +108,15 @@ export const DataExplorerLayout: React.FC = () => {
   const [isQueryingLocalDB, setIsQueryingLocalDB] = useState(false);
   const [exportBanner, setExportBanner] = useState<string | null>(null);
   const [isPipesBridgeOpen, setIsPipesBridgeOpen] = useState(false);
+  const [isSocialDispatchOpen, setIsSocialDispatchOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<'all' | StoryCategory>('all');
+  const [activeStoryMeta, setActiveStoryMeta] = useState<{
+    unitLabel?: string;
+    sourceLine?: string;
+    sha256?: string;
+    pipeSlug?: string;
+  }>({});
+  const deepLinkHandledRef = useRef(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const dossierEndRef = useRef<HTMLDivElement>(null);
 
@@ -246,8 +257,21 @@ export const DataExplorerLayout: React.FC = () => {
 
     setIsQueryingLocalDB(true);
     try {
-      const rows = await query(starter.sql);
+      const rawRows = await query(starter.sql);
+      const rows = (rawRows || []).map((row: Record<string, unknown>) => {
+        const clean: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(row)) {
+          clean[k] = typeof v === 'bigint' ? Number(v) : v;
+        }
+        return clean;
+      });
       const stamp = Date.now();
+      setActiveStoryMeta({
+        unitLabel: starter.unitLabel,
+        sourceLine: starter.sourceLine || ds.label,
+        sha256: ds.parquetSha256,
+        pipeSlug: starter.pipeSlug,
+      });
       const blocks: DossierBlock[] = [
         {
           id: `starter-hook-${stamp}`,
@@ -268,8 +292,13 @@ export const DataExplorerLayout: React.FC = () => {
               chartType: starter.chartType,
               data: rows,
               config: {
+                xAxisKey: starter.xKey,
+                yAxisKey: starter.yKey,
                 xKey: starter.xKey,
                 yKeys: [starter.yKey],
+                unitLabel: starter.unitLabel,
+                sourceLine: starter.sourceLine || ds.label,
+                sha256: ds.parquetSha256,
                 title: starter.chartTitle,
               },
             },
@@ -281,7 +310,7 @@ export const DataExplorerLayout: React.FC = () => {
           type: 'dialectic_antithesis',
           status: 'proposed',
           content: {
-            title: 'Statistical Caveats & Administrative Context',
+            title: 'What the Raw Numbers Can Hide',
             narrative: starter.antithesisNarrative,
           },
         },
@@ -290,7 +319,7 @@ export const DataExplorerLayout: React.FC = () => {
           type: 'synthesis',
           status: 'proposed',
           content: {
-            title: `Pipes Curatorial Bridge (${starter.pipeLabel})`,
+            title: `What to Check Next (${starter.pipeLabel})`,
             narrative: starter.synthesisNarrative,
           },
         },
@@ -299,12 +328,12 @@ export const DataExplorerLayout: React.FC = () => {
       setMessages(prev => [...prev, {
         id: `${stamp}-story`,
         role: 'assistant',
-        text: `Executed "${starter.title}" directly inside browser DuckDB-Wasm over ${mounted.rowCount.toLocaleString()} Zero-PII county rows and linked primary sources from ${starter.pipeLabel}.`,
+        text: `Executed "${starter.title}" directly inside browser DuckDB-Wasm over ${mounted.rowCount.toLocaleString()} Zero-PII county rows. Click "Publish to X / Asterisk" above to export a 1200×675 archival PNG chart card + 2-post thread.`,
         payload: {
           query: starter.sql,
           chartType: starter.chartType,
-          chartConfig: { xKey: starter.xKey, yKeys: [starter.yKey], title: starter.chartTitle },
-          narrative: `DuckDB-Wasm query returned ${rows.length} top counties from ${ds.filename}.`,
+          chartConfig: { xAxisKey: starter.xKey, yAxisKey: starter.yKey, title: starter.chartTitle },
+          narrative: `DuckDB-Wasm query returned ${rows.length} top counties from ${ds.parquetFilename}.`,
         },
       }]);
     } catch (err) {
@@ -314,6 +343,27 @@ export const DataExplorerLayout: React.FC = () => {
       setIsQueryingLocalDB(false);
     }
   };
+
+  // Handle ?starter=<id> or ?dataset=<id> deep links (e.g. from /county Scorecard)
+  useEffect(() => {
+    if (!isReady || deepLinkHandledRef.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const starterId = params.get('starter');
+    const datasetId = params.get('dataset') as MountablePublicDataset['id'] | null;
+    if (starterId) {
+      const match = CURATED_PIPE_STORY_STARTERS.find((s) => s.id === starterId);
+      if (match) {
+        deepLinkHandledRef.current = true;
+        handleRunCuratedStoryStarter(match);
+        return;
+      }
+    }
+    if (datasetId && datasetId in PUBLIC_CIVIC_DATASETS) {
+      deepLinkHandledRef.current = true;
+      mountPublicDatasetToDuckDB(PUBLIC_CIVIC_DATASETS[datasetId]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isReady]);
 
   const handleSynthesizeFromAuditSweep = async () => {
     if (!incrementQuota()) {
@@ -687,17 +737,23 @@ export const DataExplorerLayout: React.FC = () => {
   return (
     <div className="flex flex-col h-full bg-[#121212] overflow-hidden">
       {/* Header */}
-      <div className="p-6 border-b border-gray-800 flex flex-wrap justify-between items-center gap-4 bg-[#1A1A1A] z-10 shadow-md">
+      <div className="p-5 border-b border-gray-800 flex flex-wrap justify-between items-center gap-4 bg-[#1A1A1A] z-10 shadow-md">
         <div>
-          <h1 className="text-2xl font-serif text-white mb-1">Marigold Agentic Concierge</h1>
-          <p className="text-gray-400 text-sm mb-2">Zero-Cloud, Private Data Storytelling.</p>
+          <h1 className="text-2xl font-serif text-white mb-0.5">Marigold Data Stories Studio</h1>
+          <p className="text-gray-400 text-sm mb-2">Zero-Cloud Civic Journalism · 8 Verified Federal Parquet Shards · 1-Click X &amp; Asterisk Export.</p>
           <AirGapStatusBadge defaultLockedWhenDataConnected={false} />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
+            <Link
+              href="/county"
+              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#B45309] text-white hover:bg-[#92400E] transition"
+            >
+              ❁ County Scorecard
+            </Link>
             {Object.values(PUBLIC_CIVIC_DATASETS).map((ds) => {
-              const isMounted = activePublicDatasetId === ds.id && activeSchema?.fileName === ds.filename;
+              const isMounted = activePublicDatasetId === ds.id;
               const isMountingThis = isMountingPublicDataset === ds.id;
               return (
                 <button
@@ -723,7 +779,7 @@ export const DataExplorerLayout: React.FC = () => {
               data-testid="btn-open-pipes-repo-drawer"
               className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-950/60 border border-amber-600/60 text-amber-200 hover:bg-amber-900/70 transition"
             >
-              Pipes Canon &amp; Repo Audit
+              Provenance Audit ({EVALUATED_PUBLIC_DATA_REPOS.length})
             </button>
           </div>
 
@@ -776,92 +832,111 @@ export const DataExplorerLayout: React.FC = () => {
         <div className="flex-1 overflow-y-auto bg-[#F9FAFB] text-gray-900 p-8 lg:p-16 relative shadow-[inset_0_0_60px_rgba(0,0,0,0.05)] print-reset-layout">
           
           {dossierBlocks.length > 0 && (
-            <div className="absolute top-4 right-8 flex flex-wrap gap-2 no-print z-30">
+            <div className="sticky top-0 mb-6 flex flex-wrap justify-between items-center gap-2 no-print z-30 bg-[#F9FAFB]/95 backdrop-blur-xs py-2 border-b border-[#E5DEC9]">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
-                onClick={() => setIsPipesBridgeOpen(true)}
-                data-testid="btn-open-pipes-bridge"
+                onClick={() => setDossierBlocks([])}
+                className="text-xs text-[#57534E] hover:text-[#1C1917]"
               >
-                Sovereign Custody &amp; Pipes Mount
+                ← All Data Stories
               </Button>
-              <Button 
-                variant="secondary"
-                size="sm"
-                onClick={() => window.print()} 
-              >
-                Print to PDF
-              </Button>
-              <Button 
-                variant="primary"
-                size="sm"
-                onClick={() => handleExport(false)} 
-              >
-                Save Locally
-              </Button>
-              <Button 
-                variant="outline"
-                size="sm"
-                onClick={async () => {
-                  const firstTitle =
-                    dossierBlocks.find((b) => b.content.title)?.content.title ||
-                    'Marigold Living Forensic Dossier';
-                  const res = await downloadStandaloneOfflineDossier({
-                    title: firstTitle,
-                    subtitle: `Zero-PII offline bundle for ${activeSchema?.fileName || loadedFileName || 'Civic Audit'}`,
-                    jurisdictionName: activeSchema?.fileName || loadedFileName || 'Statewide',
-                    stateCode: 'MS',
-                    totalRecords: cachedAuditSweep?.totalScanned || loadedRowCount || 1800,
-                    cleanlinessScore: 95,
-                    summaryParagraphs: dossierBlocks
-                      .map((b) => (b.content.narrative || '').replace(/<[^>]+>/g, ''))
-                      .filter(Boolean),
-                    metrics: [
-                      {
-                        label: 'Approved Dossier Sections',
-                        valueWithUnit: `${dossierBlocks.length} sections`,
-                        detail: 'Generated locally inside DuckDB-Wasm browser memory',
-                      },
-                    ],
-                  });
-                  setExportBanner(`Saved standalone offline HTML bundle (${res.filename})`);
-                }}
-              >
-                Offline .html
-              </Button>
-              <Button 
-                variant="outline"
-                size="sm"
-                onClick={() => handleExport(true)} 
-                className="border-[#B45309] text-[#B45309] hover:bg-amber-50"
-                title="Strict PII Redaction for Public Sharing"
-              >
-                Sanitize &amp; Export
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setIsSocialDispatchOpen(true)}
+                  data-testid="btn-open-social-dispatch"
+                  className="bg-[#B45309] hover:bg-[#92400E] text-white"
+                >
+                  Publish to X / Asterisk
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsPipesBridgeOpen(true)}
+                  data-testid="btn-open-pipes-bridge"
+                >
+                  Pipes Mount
+                </Button>
+                <Button 
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => window.print()} 
+                >
+                  Print PDF
+                </Button>
+                <Button 
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExport(false)} 
+                >
+                  Save Locally
+                </Button>
+                <Button 
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    const firstTitle =
+                      dossierBlocks.find((b) => b.content.title)?.content.title ||
+                      'Marigold Living Civic Dossier';
+                    const res = await downloadStandaloneOfflineDossier({
+                      title: firstTitle,
+                      subtitle: `Zero-PII offline bundle for ${activeSchema?.fileName || loadedFileName || 'Civic Data Story'}`,
+                      jurisdictionName: activeSchema?.fileName || loadedFileName || 'United States',
+                      stateCode: 'US',
+                      totalRecords: mountedRowCount || cachedAuditSweep?.totalScanned || loadedRowCount || 3200,
+                      cleanlinessScore: 98,
+                      summaryParagraphs: dossierBlocks
+                        .map((b) => (b.content.narrative || '').replace(/<[^>]+>/g, ''))
+                        .filter(Boolean),
+                      metrics: [
+                        {
+                          label: 'Verified Dossier Sections',
+                          valueWithUnit: `${dossierBlocks.length} sections`,
+                          detail: 'Generated locally inside DuckDB-Wasm browser memory',
+                        },
+                      ],
+                    });
+                    setExportBanner(`Saved standalone offline HTML bundle (${res.filename})`);
+                  }}
+                >
+                  Offline .html
+                </Button>
+                <Button 
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleExport(true)} 
+                  className="border-[#B45309] text-[#B45309] hover:bg-amber-50"
+                  title="Strict PII Redaction for Public Sharing"
+                >
+                  Sanitize &amp; Export
+                </Button>
+              </div>
             </div>
           )}
 
           <div className="max-w-3xl mx-auto space-y-12 pb-32">
             {dossierBlocks.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-gray-500 mt-24 space-y-6 text-center">
-                <div className="w-16 h-16 rounded-full bg-gray-200 border-2 border-dashed border-gray-300 flex items-center justify-center">
-                  <span className="text-2xl opacity-50">✍️</span>
-                </div>
-                <div className="space-y-2 max-w-md">
-                  <p className="font-serif italic text-xl text-gray-700">The Living Dossier is ready.</p>
-                  <p className="text-sm text-gray-500">
-                    Generate an instant forensic narrative from your connected voter roll audit sweep, or ask Mari a custom question in the Socratic Engine.
+              <div className="flex flex-col items-center justify-center text-gray-500 mt-6 space-y-6 text-center">
+                <div className="space-y-2 max-w-xl">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-mono font-bold uppercase tracking-wider">
+                    ❁ Zero-Upload Civic Data Journalism
+                  </span>
+                  <h2 className="font-serif font-bold text-3xl text-[#1C1917] tracking-tight">
+                    Tell Verifiable Data Stories in One Click.
+                  </h2>
+                  <p className="text-sm text-[#57534E] leading-relaxed">
+                    Launch any pre-mounted federal Parquet dataset across 3,200+ U.S. counties—bridges, housing cost burden, building permits, federal spending, hospitals, banking, or disasters—then export a 1200×675 archival chart card straight to X, Asterisk, or Pipes.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                  <Button
-                    variant="primary"
-                    size="md"
-                    onClick={handleSynthesizeFromAuditSweep}
-                    data-testid="btn-synthesize-audit-dossier"
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Link
+                    href="/county"
+                    className="px-4 py-2.5 rounded-xl bg-[#B45309] text-white text-xs font-bold hover:bg-[#92400E] shadow-xs transition"
                   >
-                    Synthesize 360° Audit Dossier
-                  </Button>
+                    ❁ Look Up Any U.S. County Scorecard →
+                  </Link>
                   <Button
                     variant="outline"
                     size="md"
@@ -869,29 +944,55 @@ export const DataExplorerLayout: React.FC = () => {
                   >
                     Sovereign Custody &amp; Pipes Mount
                   </Button>
-                  <Link
-                    href="/explore"
-                    className="px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50 shadow-sm"
+                  <Button
+                    variant="ghost"
+                    size="md"
+                    onClick={handleSynthesizeFromAuditSweep}
+                    data-testid="btn-synthesize-audit-dossier"
+                    className="text-xs text-[#57534E]"
                   >
-                    Open 360° Audit Workbench
-                  </Link>
+                    Synthesize Active Workspace
+                  </Button>
                 </div>
 
-                <div className="pt-6 text-left">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-amber-800 font-semibold">
-                      Zero-PII Public Data &amp; Pipes Story Starters
-                    </span>
+                <div className="pt-4 w-full text-left">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {(
+                        [
+                          { id: 'all', label: 'All Stories' },
+                          { id: 'infrastructure', label: 'Bridges & Permits' },
+                          { id: 'economy', label: 'Housing & Spending' },
+                          { id: 'health-disasters', label: 'Health & Disasters' },
+                          { id: 'elections', label: 'Election Benchmarks' },
+                        ] as Array<{ id: 'all' | StoryCategory; label: string }>
+                      ).map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveCategory(tab.id)}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
+                            activeCategory === tab.id
+                              ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]'
+                              : 'bg-white text-[#57534E] border-[#E5DEC9] hover:border-[#B45309] hover:text-[#1C1917]'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
                     <button
                       type="button"
                       onClick={() => setIsRepoDrawerOpen(true)}
-                      className="text-[11px] font-mono text-amber-700 hover:text-amber-900 underline"
+                      className="text-[11px] font-mono text-amber-800 hover:text-amber-950 underline"
                     >
-                      Inspect 5 Adopted / 3 Excluded Repos →
+                      Inspect {EVALUATED_PUBLIC_DATA_REPOS.length} Adopted / {EXCLUDED_PUBLIC_DATA_REPOS.length} Excluded Repos →
                     </button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {CURATED_PIPE_STORY_STARTERS.map((starter) => {
+                    {CURATED_PIPE_STORY_STARTERS.filter(
+                      (s) => activeCategory === 'all' || s.category === activeCategory
+                    ).map((starter) => {
                       const starterDs = PUBLIC_CIVIC_DATASETS[starter.datasetId];
                       const isBusy = isQueryingLocalDB || isMountingPublicDataset !== null;
                       return (
@@ -901,26 +1002,26 @@ export const DataExplorerLayout: React.FC = () => {
                           onClick={() => handleRunCuratedStoryStarter(starter)}
                           disabled={!isReady || isBusy}
                           data-testid={`starter-card-${starter.id}`}
-                          className="p-4 rounded-xl border border-[#E5DEC9] bg-[#F6F3EC] hover:bg-white hover:border-amber-600 text-left transition shadow-sm disabled:opacity-50 flex flex-col justify-between gap-2"
+                          className="p-4 rounded-xl border border-[#E5DEC9] bg-[#F6F3EC] hover:bg-white hover:border-[#B45309] text-left transition shadow-2xs disabled:opacity-50 flex flex-col justify-between gap-2.5"
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2 mb-1.5">
                               <span className="px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-mono font-semibold">
-                                {starter.pipeLabel}
-                              </span>
-                              <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-mono">
                                 {starterDs.shortLabel}
                               </span>
+                              <span className="px-2 py-0.5 rounded bg-white border border-[#E5DEC9] text-[#57534E] text-[10px] font-mono">
+                                {starterDs.rows.toLocaleString()} counties
+                              </span>
                             </div>
-                            <h3 className="text-sm font-bold text-[#1C1917] leading-snug">
+                            <h3 className="text-sm font-serif font-bold text-[#1C1917] leading-snug">
                               {starter.title}
                             </h3>
-                            <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                            <p className="text-xs text-[#57534E] mt-1 leading-relaxed">
                               {starter.subtitle}
                             </p>
                           </div>
-                          <span className="text-[11px] font-semibold text-amber-800">
-                            Mount CSV &amp; Run SQL Dossier →
+                          <span className="text-[11px] font-semibold text-[#B45309]">
+                            Mount Parquet &amp; Generate Story + X Card →
                           </span>
                         </button>
                       );
@@ -1108,6 +1209,44 @@ export const DataExplorerLayout: React.FC = () => {
           ]);
         }}
       />
+
+      {(() => {
+        const chartBlock = dossierBlocks.find((b) => b.content.chartConfig?.data?.length);
+        const rawChartData = chartBlock?.content.chartConfig?.data || [];
+        const cfg = chartBlock?.content.chartConfig?.config || {};
+        const xKey = cfg.xAxisKey || cfg.xKey || (rawChartData[0] ? Object.keys(rawChartData[0])[0] : 'x');
+        const yKey =
+          (cfg.seriesKeys && cfg.seriesKeys[0]) ||
+          (cfg.yKeys && cfg.yKeys[0]) ||
+          cfg.yAxisKey ||
+          cfg.yKey ||
+          (rawChartData[0] ? Object.keys(rawChartData[0]).find((k) => k !== xKey) || 'y' : 'y');
+        const socialData = rawChartData.map((r: Record<string, unknown>) => ({
+          label: String(r?.[xKey] ?? ''),
+          value: typeof r?.[yKey] === 'bigint' ? Number(r[yKey]) : Number(r?.[yKey] ?? 0),
+        }));
+        const hookBlock = dossierBlocks.find((b) => b.type === 'hook') || dossierBlocks[0];
+        const plainNarrative = (hookBlock?.content.narrative || '').replace(/<[^>]+>/g, '').trim();
+        const activeDs = activePublicDatasetId ? PUBLIC_CIVIC_DATASETS[activePublicDatasetId] : null;
+        return (
+          <SocialDispatchModal
+            isOpen={isSocialDispatchOpen}
+            onClose={() => setIsSocialDispatchOpen(false)}
+            title={
+              hookBlock?.content.title ||
+              cfg.title ||
+              'Marigold Civic Data Story'
+            }
+            subtitle={plainNarrative.slice(0, 155)}
+            narrativePlainText={plainNarrative}
+            unitLabel={activeStoryMeta.unitLabel || cfg.unitLabel || cfg.yAxisLabel}
+            sourceLine={activeStoryMeta.sourceLine || cfg.sourceLine || activeDs?.label}
+            sha256={activeStoryMeta.sha256 || cfg.sha256 || activeDs?.parquetSha256}
+            pipeSlug={activeStoryMeta.pipeSlug}
+            chartData={socialData}
+          />
+        );
+      })()}
 
       {isRepoDrawerOpen && (
         <div

@@ -90,10 +90,10 @@ export function classifyIntentDeterministic(
   if (!q || q.length < 4) {
     return {
       intent: 'CLARIFY_MOTIVATION',
-      reasoning: 'Query is brief and benefits from scoping the specific statutory or statistical vector.',
+      reasoning: 'Query is brief and benefits from choosing a civic infrastructure, economic, or local dataset lens.',
       proposedDatasetQuery: null,
       socraticQuestion:
-        'Which forensic vector should we prioritize first: high-density occupancy (>12 per address), commercial mail drops, NCOA interstate relocations, or duplicate registrations?',
+        'Which civic dataset would you like to explore first: structurally deficient bridges (FHWA 2025), housing cost burden & building permits, FY2025 federal contracts & grants, or IRS income migration & local banks?',
     };
   }
 
@@ -107,14 +107,14 @@ export function classifyIntentDeterministic(
       reasoning: 'Query asks for statutory, methodological, or historical context rather than a table aggregation.',
       proposedDatasetQuery: null,
       socraticQuestion:
-        'Would you like to test this statutory standard directly against the active county records in DuckDB-Wasm?',
+        'Would you like to test this directly against the 3,200+ county federal datasets in DuckDB-Wasm?',
     };
   }
 
-  if (!activeSchemaName && /\b(download|fetch external|telecom|bitcoin|census|fema)\b/i.test(q)) {
+  if (!activeSchemaName && /\b(download|fetch external|bridge|housing|rent|permit|broadband|spending|grant|contract|census|fema|hospital|bank|irs)\b/i.test(q)) {
     return {
       intent: 'WEB_HUNT',
-      reasoning: 'No local schema is mounted and the prompt references an external benchmark dataset.',
+      reasoning: 'No local schema is mounted and the prompt matches one of Marigold’s verified Zero-PII public civic Parquet shards.',
       proposedDatasetQuery: q.slice(0, 60),
       socraticQuestion: null,
     };
@@ -127,10 +127,10 @@ export function classifyIntentDeterministic(
     return {
       intent: 'LOCAL_DATA_DRAFT',
       reasoning:
-        'Active dataset is mounted; executing local DuckDB-Wasm aggregation and hydrating a 6-stage rhetorical dossier.',
+        'Active dataset is mounted; executing local DuckDB-Wasm aggregation and drafting a verified civic data story.',
       proposedDatasetQuery: null,
       socraticQuestion:
-        'Should we cross-tabulate these flagged records by registration date cohort or isolate the top 5 precincts for physical canvass review?',
+        'Would you like to filter this down to a specific state, export a 1200×675 social chart card, or compare against another county metric?',
     };
   }
 
@@ -139,7 +139,7 @@ export function classifyIntentDeterministic(
     reasoning: 'Executing local exploratory SQL query against the mounted browser dataset.',
     proposedDatasetQuery: null,
     socraticQuestion:
-      'Would you like to promote this distribution chart into your Living Dossier with a cryptographic SQL provenance hash?',
+      'Would you like to promote this chart into your Living Dossier or export a 1200×675 PNG card for X and Asterisk?',
   };
 }
 
@@ -171,8 +171,12 @@ export function generateDeterministicSQLPayload(
   const dateCol = findCol(['reg_date', 'registration_date', 'date', 'created_at'], 'reg_date');
   const lastCol = findCol(['last_name', 'lastname', 'surname'], 'last_name');
 
-  // 0. Public Federal & MS/NC County Benchmark Schemas (Zero-PII County Aggregates)
+  // 0. Public Federal Civic Infrastructure & County Benchmark Schemas (Zero-PII County Aggregates)
   const isPublicBenchmark =
+    colNames.includes('poor_bridge_daily_traffic') ||
+    colNames.includes('severe_housing_cost_burden_pct') ||
+    colNames.includes('permits_2025_total_units') ||
+    colNames.includes('fy2025_total_obligations_m') ||
     colNames.includes('cvap_2024') ||
     colNames.includes('fema_disasters_2020_2026') ||
     colNames.includes('marigold_active_to_cvap_pct') ||
@@ -187,6 +191,155 @@ export function generateDeterministicSQLPayload(
       colNames.includes('county_name') && colNames.includes('state_abbr')
         ? "(county_name || ', ' || state_abbr)"
         : `CAST(${countyCol} AS VARCHAR)`;
+
+    // Bridges & Physical Infrastructure (FHWA NBI 2025)
+    if (colNames.includes('poor_bridge_daily_traffic')) {
+      if (/\b(percent|pct|share|rate|worst %)\b/.test(q)) {
+        return {
+          query: `SELECT ${labelExpr} AS x, ROUND(CAST(poor_bridge_pct AS DOUBLE), 2) AS y FROM data_file WHERE total_bridges >= 25 AND poor_bridge_pct IS NOT NULL ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'Poor-Condition Bridges (%)',
+            title: 'Highest Share of Structurally Deficient Bridges (Counties with 25+ Bridges)',
+          },
+        };
+      }
+      if (/\b(age|oldest|50 years|built)\b/.test(q)) {
+        return {
+          query: `SELECT ${labelExpr} AS x, ROUND(CAST(avg_bridge_age_years AS DOUBLE), 1) AS y FROM data_file WHERE total_bridges >= 25 AND avg_bridge_age_years IS NOT NULL ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'Average Bridge Age (Years)',
+            title: 'Oldest County Bridge Networks in the United States (FHWA 2025)',
+          },
+        };
+      }
+      return {
+        query: `SELECT ${labelExpr} AS x, CAST(poor_bridge_daily_traffic AS DOUBLE) AS y FROM data_file WHERE poor_bridge_daily_traffic > 0 ORDER BY y DESC LIMIT 10`,
+        chartType: 'bar',
+        chartConfig: {
+          xAxisKey: 'x',
+          yAxisKey: 'y',
+          xAxisLabel: 'County, State',
+          yAxisLabel: 'Daily Crossings (ADT)',
+          title: 'Daily Vehicle Crossings Over Poor-Condition Bridges (FHWA 2025)',
+        },
+      };
+    }
+
+    // Housing, Permits, Broadband & Economy (CHR 2025 + Census BPS 2025)
+    if (colNames.includes('severe_housing_cost_burden_pct') || colNames.includes('permits_2025_total_units')) {
+      if (/\b(permit|build|construction|supply|new home|starts)\b/.test(q) && colNames.includes('permits_2025_total_units')) {
+        return {
+          query: `SELECT ${labelExpr} AS x, CAST(permits_2025_total_units AS DOUBLE) AS y FROM data_file WHERE permits_2025_total_units > 0 ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'Housing Units Permitted (2025)',
+            title: 'Top U.S. Counties by Residential Building Permits in 2025 (Census BPS)',
+          },
+        };
+      }
+      if (/\b(broadband|internet|digital)\b/.test(q) && colNames.includes('broadband_access_pct')) {
+        return {
+          query: `SELECT ${labelExpr} AS x, ROUND(CAST(broadband_access_pct AS DOUBLE), 1) AS y FROM data_file WHERE broadband_access_pct IS NOT NULL ORDER BY y ASC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'Broadband Subscription (%)',
+            title: 'Lowest Broadband Access Counties in the United States (2025)',
+          },
+        };
+      }
+      if (/\b(child care|childcare|daycare)\b/.test(q) && colNames.includes('child_care_cost_burden_pct')) {
+        return {
+          query: `SELECT ${labelExpr} AS x, ROUND(CAST(child_care_cost_burden_pct AS DOUBLE), 1) AS y FROM data_file WHERE child_care_cost_burden_pct IS NOT NULL ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'Child Care Cost Burden (% of Income)',
+            title: 'Highest Child Care Cost Burden Counties (2025)',
+          },
+        };
+      }
+      if (/\b(income|richest|wealthiest)\b/.test(q) && colNames.includes('median_household_income')) {
+        return {
+          query: `SELECT ${labelExpr} AS x, CAST(median_household_income AS DOUBLE) AS y FROM data_file WHERE median_household_income IS NOT NULL ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'Median Household Income ($)',
+            title: 'Highest Median Household Income U.S. Counties (2025)',
+          },
+        };
+      }
+      return {
+        query: `SELECT ${labelExpr} AS x, ROUND(CAST(severe_housing_cost_burden_pct AS DOUBLE), 2) AS y FROM data_file WHERE severe_housing_cost_burden_pct IS NOT NULL AND permits_2025_total_units >= 50 ORDER BY y DESC LIMIT 10`,
+        chartType: 'bar',
+        chartConfig: {
+          xAxisKey: 'x',
+          yAxisKey: 'y',
+          xAxisLabel: 'County, State',
+          yAxisLabel: 'Severe Housing Burden (%)',
+          title: 'Households Spending 50%+ of Income on Housing (2025)',
+        },
+      };
+    }
+
+    // USAspending FY2025 Federal Obligations, Grants & Contracts
+    if (colNames.includes('fy2025_total_obligations_m')) {
+      if (/\b(grant|grants)\b/.test(q)) {
+        return {
+          query: `SELECT ${labelExpr} AS x, ROUND(CAST(fy2025_grants_m AS DOUBLE), 1) AS y FROM data_file WHERE fy2025_grants_m > 0 ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'FY2025 Federal Grants ($M)',
+            title: 'Top U.S. Counties by FY2025 Federal Grant Awards ($ Millions)',
+          },
+        };
+      }
+      if (/\b(per capita)\b/.test(q)) {
+        return {
+          query: `SELECT ${labelExpr} AS x, ROUND(CAST(fy2025_per_capita AS DOUBLE), 0) AS y FROM data_file WHERE population >= 50000 AND fy2025_per_capita > 0 ORDER BY y DESC LIMIT 10`,
+          chartType: 'bar',
+          chartConfig: {
+            xAxisKey: 'x',
+            yAxisKey: 'y',
+            xAxisLabel: 'County, State',
+            yAxisLabel: 'FY2025 Federal Spending Per Capita ($)',
+            title: 'Highest Per-Capita Federal Obligations (Counties 50k+ Population)',
+          },
+        };
+      }
+      return {
+        query: `SELECT ${labelExpr} AS x, ROUND(CAST(fy2025_contracts_m AS DOUBLE), 1) AS y FROM data_file WHERE fy2025_contracts_m > 0 ORDER BY y DESC LIMIT 10`,
+        chartType: 'bar',
+        chartConfig: {
+          xAxisKey: 'x',
+          yAxisKey: 'y',
+          xAxisLabel: 'County, State',
+          yAxisLabel: 'FY2025 Federal Contracts ($M)',
+          title: 'Top U.S. Counties by FY2025 Federal Contract Obligations ($ Millions)',
+        },
+      };
+    }
 
     if (/\b(fema|disaster|helene|hurricane|storm|flood|wildfire|turnout)\b/.test(q) && colNames.includes('fema_disasters_2020_2026')) {
       return {

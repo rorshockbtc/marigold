@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-13T01:25:35.920Z",
+  "generatedAt": "2026-12-08T22:32:40.715Z",
   "zeroPiiCompliant": true,
   "privacyRule": "County-level aggregate public records only; zero voter names, birth dates, voter IDs, or street addresses.",
   "upstreamSources": [
@@ -81,6 +81,37 @@
       "name": "FDIC 2024 Summary of Deposits (76,727 Branches Rolled to County FIPS)",
       "url": "https://banks.data.fdic.gov/api/sod?filters=YEAR%3A2024&format=json",
       "sha256": "9926d0c90217bbde8d23d05d4c59f5ea606e1104ce37bb4b15957007f375d4e0",
+      "license": "17 U.S.C. 105 Federal Public Domain"
+    },
+    {
+      "id": "fhwa-nbi-2025",
+      "name": "FHWA 2025 National Bridge Inventory (624,167 Bridges Rolled to County FIPS)",
+      "url": "https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/",
+      "sha256": "81d35258f726c322d651d4afd25f521c8a0e0a024d63f671b2fb202658e54eff",
+      "license": "17 U.S.C. 105 Federal Public Domain"
+    },
+    {
+      "id": "chr-2025-county",
+      "name": "County Health Rankings & Roadmaps 2025 Analytic Data (Housing, Broadband, Income, Schools)",
+      "url": "https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025.csv",
+      "sha256": "e5a038a89439b1a7a872a62c6699cd3aa69f5d02ca2f6aac4d16749a146a833e",
+      "license": "Open Academic / Federal Compiled Public Data"
+    },
+    {
+      "id": "census-bps-2024-2025",
+      "name": "U.S. Census Bureau 2024-2025 Annual County Building Permits Survey",
+      "url": "https://www2.census.gov/econ/bps/County/co2025a.txt",
+      "sha256": {
+        "co2025a": "5d523b1ff172c886ee7f2bc770c82c8c5470b5aaaec5f63441a18c621c80b30e",
+        "co2024a": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6"
+      },
+      "license": "17 U.S.C. 105 Federal Public Domain"
+    },
+    {
+      "id": "usaspending-fy24-fy25-county",
+      "name": "USAspending.gov FY2024-FY2025 County Federal Obligations, Grants & Contracts",
+      "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+      "sha256": "ae5a7c0943d9f9e2040dd0e05888a5d57dbf10d4d94aab9734f59f4e07207c59",
       "license": "17 U.S.C. 105 Federal Public Domain"
     }
   ],
@@ -262,6 +293,90 @@
         "fdic_deposits_millions_2024",
         "banking_desert_flag"
       ]
+    },
+    "bridgesInfrastructure": {
+      "filename": "us_county_bridges_infrastructure_2025.csv",
+      "publicPath": "/datasets/civic/us_county_bridges_infrastructure_2025.csv",
+      "bytes": 237235,
+      "rows": 3214,
+      "sha256": "6b1212ce7fd74874ef09c2ef675490aa6408e490b010f67061bd409832a0090c",
+      "parquetFilename": "us_county_bridges_infrastructure_2025.parquet",
+      "parquetPath": "/datasets/civic/us_county_bridges_infrastructure_2025.parquet",
+      "parquetBytes": 92167,
+      "parquetSha256": "273d3bc752781823c611b02945b35875c43ca667edd0435a60bfaffe700d8f29",
+      "columns": [
+        "county_fips",
+        "state_abbr",
+        "county_name",
+        "total_bridges",
+        "good_bridges",
+        "fair_bridges",
+        "poor_bridges",
+        "poor_bridge_pct",
+        "poor_bridge_daily_traffic",
+        "total_bridge_daily_traffic",
+        "median_bridge_year_built",
+        "avg_bridge_age_years",
+        "bridges_over_50_years",
+        "bridges_over_50_pct"
+      ]
+    },
+    "housingEconomy": {
+      "filename": "us_county_housing_economy_2025.csv",
+      "publicPath": "/datasets/civic/us_county_housing_economy_2025.csv",
+      "bytes": 319834,
+      "rows": 3152,
+      "sha256": "b443a8624c60dc83cff98c68253082dd59ea4ef4956d509e794cf51182b9a381",
+      "parquetFilename": "us_county_housing_economy_2025.parquet",
+      "parquetPath": "/datasets/civic/us_county_housing_economy_2025.parquet",
+      "parquetBytes": 135472,
+      "parquetSha256": "20c2bb05b029b40d9029e04a7abceaa880e1268f104b42e253d59a7d6e73862d",
+      "columns": [
+        "county_fips",
+        "state_abbr",
+        "county_name",
+        "median_household_income",
+        "severe_housing_cost_burden_pct",
+        "severe_housing_problems_pct",
+        "homeownership_pct",
+        "broadband_access_pct",
+        "child_care_cost_burden_pct",
+        "child_poverty_pct",
+        "unemployment_pct",
+        "school_funding_adequacy_usd",
+        "air_pollution_pm25",
+        "permits_2025_total_units",
+        "permits_2025_single_family",
+        "permits_2025_multi_family",
+        "permits_2025_valuation_m",
+        "permits_2024_total_units",
+        "permits_yoy_change_pct"
+      ]
+    },
+    "federalSpending": {
+      "filename": "us_county_federal_spending_2025.csv",
+      "publicPath": "/datasets/civic/us_county_federal_spending_2025.csv",
+      "bytes": 256671,
+      "rows": 3222,
+      "sha256": "618ef5ca2d1ebd32fc6d5a03d2de646207a15251eae0c943a64eda83ad3bd4c8",
+      "parquetFilename": "us_county_federal_spending_2025.parquet",
+      "parquetPath": "/datasets/civic/us_county_federal_spending_2025.parquet",
+      "parquetBytes": 114825,
+      "parquetSha256": "ae0687eae398c2c89546a25418792005597902a5d76ff553f140d8e336d61206",
+      "columns": [
+        "county_fips",
+        "state_abbr",
+        "county_name",
+        "population",
+        "fy2025_total_obligations_m",
+        "fy2025_per_capita",
+        "fy2025_grants_m",
+        "fy2025_contracts_m",
+        "fy2024_total_obligations_m",
+        "yoy_spending_change_pct",
+        "grants_share_pct",
+        "contracts_share_pct"
+      ]
     }
   },
   "empiricalHighlights": {
@@ -344,6 +459,225 @@
       "bankingDeserts": 2,
       "irsTotalNetReturns": 39207,
       "irsTotalNetAgiMillions": 3898.23
+    }
+  },
+  "civicInfrastructureHighlights": {
+    "bridges": {
+      "sha256": "81d35258f726c322d651d4afd25f521c8a0e0a024d63f671b2fb202658e54eff",
+      "statesLoaded": 52,
+      "counties": 3214,
+      "totalBridges": 624167,
+      "totalPoorBridges": 41677,
+      "poorPct": 6.68,
+      "totalPoorDailyTraffic": 163818109,
+      "topPoorTraffic": [
+        [
+          "Cook County",
+          "IL",
+          246,
+          6589000
+        ],
+        [
+          "Los Angeles County",
+          "CA",
+          94,
+          3689010
+        ],
+        [
+          "Middlesex County",
+          "MA",
+          91,
+          3090974
+        ],
+        [
+          "Contra Costa County",
+          "CA",
+          56,
+          2531668
+        ],
+        [
+          "Essex County",
+          "MA",
+          66,
+          2249260
+        ]
+      ],
+      "topPoorCount": [
+        [
+          "Cook County",
+          "IL",
+          246,
+          14.29
+        ],
+        [
+          "Marshall County",
+          "IA",
+          130,
+          42.9
+        ],
+        [
+          "Allegheny County",
+          "PA",
+          120,
+          9.26
+        ],
+        [
+          "Wayne County",
+          "MI",
+          116,
+          11.21
+        ],
+        [
+          "Jasper County",
+          "IA",
+          108,
+          28.27
+        ]
+      ]
+    },
+    "housing": {
+      "chrSha256": "e5a038a89439b1a7a872a62c6699cd3aa69f5d02ca2f6aac4d16749a146a833e",
+      "bps25Sha256": "5d523b1ff172c886ee7f2bc770c82c8c5470b5aaaec5f63441a18c621c80b30e",
+      "bps24Sha256": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+      "counties": 3152,
+      "totalPermits2025": 1428446,
+      "totalPermitsValuationBillions": 378.53,
+      "topHousingBurden": [
+        [
+          "Esmeralda County",
+          "NV",
+          36.83,
+          59057
+        ],
+        [
+          "Bronx County",
+          "NY",
+          31.19,
+          46894
+        ],
+        [
+          "East Carroll Parish",
+          "LA",
+          28.34,
+          34604
+        ],
+        [
+          "Sierra County",
+          "CA",
+          27.2,
+          67675
+        ],
+        [
+          "Tunica County",
+          "MS",
+          26.89,
+          39659
+        ]
+      ],
+      "topPermits2025": [
+        [
+          "Maricopa County",
+          "AZ",
+          31651,
+          8516.65
+        ],
+        [
+          "Harris County",
+          "TX",
+          30909,
+          7651.94
+        ],
+        [
+          "Los Angeles County",
+          "CA",
+          22250,
+          4573.89
+        ],
+        [
+          "Collin County",
+          "TX",
+          19082,
+          4745.42
+        ],
+        [
+          "Miami-Dade County",
+          "FL",
+          16535,
+          4730.02
+        ]
+      ]
+    },
+    "spending": {
+      "sha256": "ae5a7c0943d9f9e2040dd0e05888a5d57dbf10d4d94aab9734f59f4e07207c59",
+      "rawHashes": {
+        "fy25_all": "bd0d43ce338fa9f7a95f9b0cb6572cf27a624b59ba96995c313317fb99db426a",
+        "fy24_all": "a7770696c2a716102d547e56718fc42112aea9e7a12424cb89dd68cd8c6c5e4c",
+        "fy25_grants": "152df90abf4c5052d4aeea63c34efe13346c18450640bf4a95fb324b43974802",
+        "fy25_contracts": "9d60a205c3d74e4a3595e2c112148d77119c152dc44581950e9835b699cd1fd3"
+      },
+      "counties": 3222,
+      "fy2025TotalBillions": 4072.6,
+      "fy2025GrantsBillions": 313.17,
+      "fy2025ContractsBillions": 709.46,
+      "topTotalObligations": [
+        [
+          "Hennepin County",
+          "MN",
+          187954.87
+        ],
+        [
+          "Marion County",
+          "IN",
+          143823.51
+        ],
+        [
+          "Jefferson County",
+          "KY",
+          122136.28
+        ],
+        [
+          "Cumberland County",
+          "PA",
+          106347.93
+        ],
+        [
+          "Cass County",
+          "ND",
+          89296.38
+        ]
+      ],
+      "topPerCapita50kPlus": [
+        [
+          "Cass County",
+          "ND",
+          483925.63,
+          89296.38
+        ],
+        [
+          "Cumberland County",
+          "PA",
+          409867.59,
+          106347.93
+        ],
+        [
+          "Spotsylvania County",
+          "VA",
+          227737.54,
+          31890.54
+        ],
+        [
+          "Richland County",
+          "SC",
+          192830.82,
+          80245.97
+        ],
+        [
+          "Jefferson County",
+          "KY",
+          155991.21,
+          122136.28
+        ]
+      ]
     }
   }
 }

@@ -17,6 +17,7 @@ const MARIGOLD_ROOT = path.resolve(import.meta.dirname, '..');
 const CIVIC_DIR = path.join(MARIGOLD_ROOT, 'public', 'datasets', 'civic');
 const DUCKDB_DIST = path.join(MARIGOLD_ROOT, 'node_modules', '@duckdb', 'duckdb-wasm', 'dist');
 const HIGHLIGHTS_PATH = '/tmp/marigold_public_lake_cache/verified_highlights.json';
+const INFRA_HIGHLIGHTS_PATH = '/tmp/marigold_public_lake_cache/infrastructure_highlights.json';
 const MANIFEST_PATH = path.join(CIVIC_DIR, 'manifest.json');
 
 const DATASETS = [
@@ -25,6 +26,9 @@ const DATASETS = [
   { key: 'femaContinuity', csv: 'fema_county_election_continuity_2020_2026.csv' },
   { key: 'publicHealthAccess', csv: 'us_county_public_health_access_2024.csv' },
   { key: 'irsFdicFiscal', csv: 'us_county_irs_migration_fdic_banking_2024.csv' },
+  { key: 'bridgesInfrastructure', csv: 'us_county_bridges_infrastructure_2025.csv' },
+  { key: 'housingEconomy', csv: 'us_county_housing_economy_2025.csv' },
+  { key: 'federalSpending', csv: 'us_county_federal_spending_2025.csv' },
 ];
 
 function sha256File(filePath) {
@@ -125,6 +129,52 @@ async function main() {
         irsTotalNetAgiMillions: highlights.northCarolina.irsTotalNetAgiMillions,
       },
     };
+  }
+
+  const infraHighlights = fs.existsSync(INFRA_HIGHLIGHTS_PATH)
+    ? JSON.parse(fs.readFileSync(INFRA_HIGHLIGHTS_PATH, 'utf8'))
+    : null;
+  if (infraHighlights) {
+    const existingIds = new Set((manifest.upstreamSources || []).map((s) => s.id));
+    const infraAdditions = [
+      {
+        id: 'fhwa-nbi-2025',
+        name: 'FHWA 2025 National Bridge Inventory (624,167 Bridges Rolled to County FIPS)',
+        url: 'https://www.fhwa.dot.gov/bridge/nbi/2025/delimited/',
+        sha256: infraHighlights.bridges.sha256,
+        license: '17 U.S.C. 105 Federal Public Domain',
+      },
+      {
+        id: 'chr-2025-county',
+        name: 'County Health Rankings & Roadmaps 2025 Analytic Data (Housing, Broadband, Income, Schools)',
+        url: 'https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_data2025.csv',
+        sha256: infraHighlights.housing.chrSha256,
+        license: 'Open Academic / Federal Compiled Public Data',
+      },
+      {
+        id: 'census-bps-2024-2025',
+        name: 'U.S. Census Bureau 2024-2025 Annual County Building Permits Survey',
+        url: 'https://www2.census.gov/econ/bps/County/co2025a.txt',
+        sha256: {
+          co2025a: infraHighlights.housing.bps25Sha256,
+          co2024a: infraHighlights.housing.bps24Sha256,
+        },
+        license: '17 U.S.C. 105 Federal Public Domain',
+      },
+      {
+        id: 'usaspending-fy24-fy25-county',
+        name: 'USAspending.gov FY2024-FY2025 County Federal Obligations, Grants & Contracts',
+        url: 'https://api.usaspending.gov/api/v2/search/spending_by_geography/',
+        sha256: infraHighlights.spending.sha256,
+        license: '17 U.S.C. 105 Federal Public Domain',
+      },
+    ];
+    for (const src of infraAdditions) {
+      if (!existingIds.has(src.id)) {
+        manifest.upstreamSources.push(src);
+      }
+    }
+    manifest.civicInfrastructureHighlights = infraHighlights;
   }
 
   for (const ds of DATASETS) {

@@ -25,8 +25,8 @@ export async function POST(req: Request) {
     fallbackSchema = schema;
 
     const activeApiKey = process.env.GEMINI_API_KEY;
-    // Zero-cost deterministic fallback if no valid API key or if a previous SQL error occurred
-    if (!activeApiKey || activeApiKey.includes('[SENSITIVE]') || sqlError) {
+    // Zero-cost deterministic fallback if no valid API key is configured
+    if (!activeApiKey || activeApiKey.includes('[SENSITIVE]')) {
       return NextResponse.json(generateDeterministicSQLPayload(query, schema));
     }
 
@@ -45,25 +45,33 @@ export async function POST(req: Request) {
             yAxisKey: { type: SchemaType.STRING },
             xAxisLabel: { type: SchemaType.STRING },
             yAxisLabel: { type: SchemaType.STRING },
+            unitLabel: { type: SchemaType.STRING },
             title: { type: SchemaType.STRING }
           },
-          required: ["title"]
+          required: ["title", "xAxisKey", "yAxisKey"]
         }
       },
       required: ["query", "chartType", "chartConfig"]
     };
 
-    const systemPrompt = `You are a strict data engineering API.
-Your job is to read a CSV schema and a user query, and return ONLY a valid DuckDB SQL statement and a chart configuration for Nivo.
-The SQL query MUST read from a table named 'data_file'.
-Example query: SELECT county as x, count(*) as y FROM data_file GROUP BY county ORDER BY y DESC LIMIT 10
+    const repairBlock = sqlError
+      ? `\n\nPREVIOUS SQL FAILED WITH ERROR: ${sqlError}\nFix the column names, types, or DuckDB syntax strictly using ONLY columns present in the Schema below.`
+      : '';
+
+    const systemPrompt = `You are a strict DuckDB-Wasm data engineering API for Marigold Civic Insights.
+Read the table schema and user question, and return ONLY a valid DuckDB SQL statement and chart config.
+Rules:
+1. Always query from table name 'data_file'.
+2. Always alias the label/category column as x and the primary numeric metric as y (e.g. SELECT (county_name || ', ' || state_abbr) AS x, ROUND(CAST(poor_bridge_daily_traffic AS DOUBLE), 1) AS y FROM data_file WHERE poor_bridge_daily_traffic IS NOT NULL ORDER BY y DESC LIMIT 10).
+3. Always set chartConfig.xAxisKey = "x" and chartConfig.yAxisKey = "y", plus a concise chartConfig.unitLabel (e.g. "Daily Crossings", "Housing Burden (%)", "Contracts ($M)").
+4. Never invent columns not present in Schema. Cast numeric columns safely with CAST(col AS DOUBLE) when aggregating or rounding.
+5. Limit ranking queries to 10–12 rows so charts stay crisp and readable.
 Schema: ${JSON.stringify(schema)}
 
 Chart Selection Rules:
-1. 'scatter' - USE THIS when comparing two continuous numerical variables or plotting correlations over time.
-2. 'line' - USE THIS when showing trends over time where data is continuous.
-3. 'pie' - USE THIS for showing proportions of a whole with fewer than 7 categories.
-4. 'bar' - USE THIS for comparing discrete categories (e.g., counties, addresses, buckets).`;
+- 'bar': comparing counties, states, or discrete categories (default for civic rankings).
+- 'line': continuous time series.
+- 'scatter': correlating two continuous numerical columns.${repairBlock}`;
 
     const result = await model.generateContent({
       contents: [{ role: "user", parts: [{ text: query }] }],
