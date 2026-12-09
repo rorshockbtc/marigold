@@ -54,7 +54,7 @@ export function Navbar() {
         {/* Brand Lockup */}
         <Link
           href="/"
-          className="flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-3 group min-w-0"
           onClick={() => setOpenDropdown(null)}
         >
           <MarigoldIcon className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 text-[#B45309] group-hover:scale-105 transition-transform" />
@@ -62,7 +62,7 @@ export function Navbar() {
             <span className="text-lg sm:text-xl font-serif font-bold tracking-tight text-[#111827] leading-none group-hover:text-[#B45309] transition-colors">
               Marigold
             </span>
-            <span className="text-xs text-[#6B7280] font-medium mt-0.5 leading-none">
+            <span className="hidden sm:block text-xs text-[#6B7280] font-medium mt-0.5 leading-none">
               Public Data Observatory
             </span>
           </div>

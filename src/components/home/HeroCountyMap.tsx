@@ -245,13 +245,13 @@ export function HeroCountyMap({ paused }: { paused: boolean }) {
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#4B5563]">
         <div className="flex items-center gap-2">
-          <span className="tabular-nums">{formatLegend(lens, legendValues.min)}</span>
+          <span className="tabular-nums">{breaks.length ? `≤ ${formatLegend(lens, breaks[0])}` : formatLegend(lens, legendValues.min)}</span>
           <div className="flex h-3 rounded-full overflow-hidden border border-[#E5DEC9]" aria-hidden="true">
             {ramp.map((c) => (
               <span key={c} className="w-8 h-full" style={{ backgroundColor: c }} />
             ))}
           </div>
-          <span className="tabular-nums">{formatLegend(lens, legendValues.max)}</span>
+          <span className="tabular-nums">{breaks.length ? `≥ ${formatLegend(lens, breaks[breaks.length - 1])}` : formatLegend(lens, legendValues.max)}</span>
         </div>
         <figcaption>
           {countyCount.toLocaleString()} counties · {lensMeta.source}

@@ -116,7 +116,7 @@ function StepWindow({
           <Typewriter text={QUESTION} active={step >= 0} instant={instant} />
         </div>
 
-        <div className={`space-y-5 transition-opacity duration-500 ${step >= 1 ? "opacity-100" : "opacity-0"}`} aria-hidden={step < 1}>
+        <div className={`space-y-5 transition-opacity duration-500 ${step >= 1 ? "opacity-100" : "opacity-25"}`} aria-hidden={step < 1}>
           <div className="rounded-xl bg-[#F3EFE9] border border-[#E5DEC9] px-4 py-3.5 text-[13px] leading-relaxed text-[#374151]">
             <span className="font-semibold text-[#B45309]">SELECT</span> county_name, state_abbr, poor_bridge_daily_traffic{" "}
             <span className="font-semibold text-[#B45309]">FROM</span> bridges_2025{" "}
@@ -130,7 +130,7 @@ function StepWindow({
           )}
         </div>
 
-        <div className={`transition-opacity duration-500 ${step >= 2 ? "opacity-100" : "opacity-0"}`} aria-hidden={step < 2}>
+        <div className={`transition-opacity duration-500 ${step >= 2 ? "opacity-100" : "opacity-25"}`} aria-hidden={step < 2}>
           <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] p-4 space-y-3">
             <div className="flex items-center justify-between gap-3">
               <p className="font-serif font-bold text-base text-[#111827] leading-snug">

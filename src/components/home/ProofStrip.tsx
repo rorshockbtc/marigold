@@ -35,7 +35,7 @@ function CountUp({
 
   return (
     <span ref={ref} className="tabular-nums">
-      {format(instant && inView ? value : shown)}
+      {format(instant || !inView ? value : shown)}
     </span>
   );
 }
