@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { PrivacySplitDiagram } from "@/components/home/PrivacySplitDiagram";
+import { ProductScreens } from "@/components/home/ProductScreens";
 import {
   ArrowRight,
   Compass,
@@ -340,6 +342,11 @@ export function HowItWorksClient() {
           </div>
         </div>
       </section>
+
+      <PrivacySplitDiagram />
+
+      <ProductScreens />
+
 
       {/* LATERAL SWIM-LANE EXPLORER */}
       <section id="swim-lanes" className="py-16 sm:py-24 px-4 sm:px-8 bg-[#F3EFE9]">
