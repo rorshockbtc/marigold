@@ -133,98 +133,59 @@ export function StoryCards() {
   const data = useHomeVisuals();
 
   return (
-    <section id="flagship-stories" className="border-b border-[#E5DEC9] bg-[#FAF8F5] py-20 sm:py-28 px-4 sm:px-8">
-      <div className="max-w-6xl mx-auto space-y-12">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+    <section id="flagship-stories" className="border-b border-[#E5DEC9] bg-[#FAF8F5] py-24 sm:py-32 px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[#111827]">
           <div className="max-w-2xl space-y-3">
             <p className="mg-eyebrow">Data stories</p>
-            <h2 className="text-[2rem] sm:text-[2.6rem] leading-[1.08] font-serif font-normal tracking-[-0.02em] text-[#111827]">
+            <h2 className="text-[2.25rem] sm:text-[3rem] leading-[1.04] font-serif font-normal tracking-[-0.025em] text-[#111827]">
               Stories from the data
             </h2>
-            <p className="text-base text-[#4B5563] leading-relaxed">
-              Each story is written in plain English and links back to the exact data behind it, so anyone can check the numbers.
-            </p>
           </div>
-          <Link
-            href="/data-stories"
-            className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full border border-[#D6CEBA] bg-white text-sm font-semibold text-[#111827] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
-          >
-            <span>See all stories</span>
-            <ArrowRight className="w-4 h-4" />
+          <Link href="/data-stories" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] hover:text-[#B45309] transition-colors">
+            See all stories <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <article className="grid grid-cols-1 lg:grid-cols-2 rounded-3xl border border-[#E5DEC9] bg-white overflow-hidden">
-          <Photo story={LEAD} className="aspect-[3/2] lg:aspect-auto lg:min-h-[420px]" sizes="(min-width: 1024px) 560px, 100vw" />
-          <div className="p-7 sm:p-10 flex flex-col justify-between gap-8">
-            <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#2D5A3D]">{LEAD.category}</p>
-              <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#111827] leading-snug">
-                <Link href={LEAD.href} className="hover:text-[#B45309] transition-colors">
-                  {LEAD.title}
-                </Link>
-              </h3>
-              <p className="text-base text-[#4B5563] leading-relaxed">{LEAD.summary}</p>
+        {/* Lead story: an open spread, no box */}
+        <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 py-12 border-b border-[#E5DEC9]">
+          <Link href={LEAD.href} className="lg:col-span-7 block group">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[4px] bg-[#E5DEC9]">
+              <Image src={LEAD.photo} alt={LEAD.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.02]" />
             </div>
-            <div className="space-y-5">
-              <LeadBars rows={data?.top.bridgeTraffic ?? []} />
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-sm font-semibold tabular-nums text-[#4B5563]">{LEAD.metric}</span>
-                <Link
-                  href={LEAD.href}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full bg-[#111827] hover:bg-[#B45309] text-[#FAF8F5] text-sm font-semibold transition-colors"
-                >
-                  <span>{LEAD.cta}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+            <p className="mg-plate mt-3"><b>Plate II</b> · {LEAD.alt}</p>
+          </Link>
+          <div className="lg:col-span-5 flex flex-col justify-center gap-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2D5A3D]">{LEAD.category}</p>
+            <h3 className="font-serif font-normal text-[2rem] sm:text-[2.4rem] leading-[1.08] tracking-[-0.02em] text-[#111827]">
+              <Link href={LEAD.href} className="hover:text-[#B45309] transition-colors">{LEAD.title}</Link>
+            </h3>
+            <p className="text-[17px] text-[#4B5563] leading-relaxed">{LEAD.summary}</p>
+            <LeadBars rows={data?.top.bridgeTraffic ?? []} />
+            <Link href={LEAD.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B45309] hover:text-[#111827] transition-colors">
+              Read the story <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </article>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {OTHERS.map((s) => (
-            <article key={s.number} className="rounded-3xl border border-[#E5DEC9] bg-white overflow-hidden flex flex-col">
-              <Photo story={s} className="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />
-              <div className="p-7 flex flex-col justify-between gap-6 flex-1">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#2D5A3D]">{s.category}</p>
-                    <span className="text-xs font-medium px-3 py-1 rounded-full bg-[#F3EFE9] border border-[#E5DEC9] text-[#4B5563] shrink-0">
-                      {s.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-serif font-bold text-xl text-[#111827] leading-snug">
-                    <Link href={s.href} className="hover:text-[#B45309] transition-colors">
-                      {s.title}
-                    </Link>
-                  </h3>
-                  <p className="text-sm text-[#4B5563] leading-relaxed">{s.summary}</p>
+        {/* Secondary stories: three columns separated by hairlines */}
+        <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x divide-[#E5DEC9]">
+          {OTHERS.map((s, i) => (
+            <article key={s.number} className={`py-10 ${i === 0 ? "md:pr-8" : i === OTHERS.length - 1 ? "md:pl-8" : "md:px-8"} ${i > 0 ? "border-t md:border-t-0 border-[#E5DEC9]" : ""}`}>
+              <Link href={s.href} className="block group space-y-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#E5DEC9]">
+                  <Image src={s.photo} alt={s.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.03]" />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    {s.series && data && <Sparkline rows={data.top[s.series]} />}
-                    <span className="text-xs font-semibold tabular-nums text-[#4B5563]">{s.metric}</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <Link
-                      href={s.href}
-                      className="min-h-[44px] inline-flex items-center gap-1.5 px-5 rounded-full bg-[#111827] hover:bg-[#B45309] text-[#FAF8F5] text-sm font-semibold transition-colors"
-                    >
-                      <span>{s.cta}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    {s.secondaryHref && (
-                      <Link
-                        href={s.secondaryHref}
-                        className="min-h-[44px] inline-flex items-center px-4 rounded-full border border-[#D6CEBA] bg-white hover:border-[#B45309] text-sm font-semibold text-[#111827] hover:text-[#B45309] transition-colors"
-                      >
-                        Live query
-                      </Link>
-                    )}
-                  </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2D5A3D]">{s.category}</p>
+                <h3 className="font-serif font-normal text-[1.45rem] leading-[1.15] tracking-[-0.01em] text-[#111827] group-hover:text-[#B45309] transition-colors">
+                  {s.title}
+                </h3>
+                <p className="text-[15px] text-[#4B5563] leading-relaxed">{s.summary}</p>
+                <div className="flex items-center gap-3 pt-1">
+                  {s.series && data && <Sparkline rows={data.top[s.series]} />}
+                  <span className="text-xs font-medium tabular-nums text-[#6B7280]">{s.metric}</span>
                 </div>
-              </div>
+              </Link>
             </article>
           ))}
         </div>

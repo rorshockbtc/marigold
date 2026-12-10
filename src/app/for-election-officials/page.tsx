@@ -86,7 +86,7 @@ export default function ElectionOfficialsPage() {
 
       <section className="border-b border-[#E5DEC9] bg-[#F3EFE9] px-4 sm:px-8 py-20 sm:py-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="relative aspect-[3/2] rounded-[20px] overflow-hidden border border-[#E5DEC9] bg-[#E5DEC9]">
+          <div className="relative aspect-[3/2] rounded-[4px] overflow-hidden bg-[#E5DEC9]">
             <Image src="/images/home/story-offline.jpg" alt="A closed laptop beside a printed county map" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="space-y-6">

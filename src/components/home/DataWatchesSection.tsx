@@ -178,7 +178,7 @@ export const DataWatchesSection: React.FC = () => {
         {showAddForm && (
           <form
             onSubmit={handleAddCustomWatch}
-            className="p-6 sm:p-8 rounded-2xl bg-white border border-[#E5DEC9] space-y-5 shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
+            className="py-8 border-y border-[#E5DEC9] space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-serif font-bold text-xl text-[#111827]">
@@ -252,7 +252,7 @@ export const DataWatchesSection: React.FC = () => {
           </form>
         )}
 
-        <div className="bg-white border border-[#E5DEC9] rounded-2xl divide-y divide-[#EFECE4] overflow-hidden shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+        <div className="border-t border-[#111827] divide-y divide-[#E5DEC9]">
           {customWatches.map((cw) => (
             <div
               key={cw.id}

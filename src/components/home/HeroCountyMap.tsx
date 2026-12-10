@@ -168,7 +168,7 @@ export function HeroCountyMap({ paused }: { paused: boolean }) {
   return (
     <figure className="space-y-4" aria-label="Interactive map of U.S. counties">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Map lens" className="inline-flex rounded-full border border-[#E5DEC9] bg-white/90 p-1">
+        <div role="tablist" aria-label="Map lens" className="inline-flex gap-6 border-b border-[#E5DEC9]">
           {LENS_TABS.map((t) => (
             <button
               key={t.id}
@@ -179,8 +179,8 @@ export function HeroCountyMap({ paused }: { paused: boolean }) {
                 setLens(t.id);
                 setUserPicked(true);
               }}
-              className={`min-h-[40px] px-4 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                lens === t.id ? "bg-[#111827] text-[#FAF8F5]" : "text-[#4B5563] hover:text-[#111827]"
+              className={`min-h-[44px] -mb-px border-b-2 text-sm font-medium transition-colors cursor-pointer ${
+                lens === t.id ? "border-[#B45309] text-[#111827]" : "border-transparent text-[#6B7280] hover:text-[#111827]"
               }`}
             >
               {t.short}
@@ -190,10 +190,10 @@ export function HeroCountyMap({ paused }: { paused: boolean }) {
         <p className="text-xs text-[#6B7280]">Hover a county · click for its page</p>
       </div>
 
-      <div className="rounded-[20px] border border-[#E5DEC9] bg-white p-3 sm:p-4 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_24px_48px_-28px_rgba(17,24,39,0.25)]">
+      <div>
       <div
         ref={wrapRef}
-        className="relative w-full aspect-[975/610] overflow-hidden rounded-xl bg-[#FCFBF8]"
+        className="relative w-full aspect-[975/610]"
         onPointerLeave={() => setHover(null)}
       >
         {!visuals && !failed && (
@@ -240,7 +240,7 @@ export function HeroCountyMap({ paused }: { paused: boolean }) {
         )}
       </div>
 
-      <div className="flex flex-wrap items-end justify-between gap-3 px-1 pt-3">
+      <div className="flex flex-wrap items-end justify-between gap-3 pt-4 mt-2 border-t border-[#E5DEC9]">
         <figcaption className="mg-plate" aria-live="polite">
           <b>Plate I</b> · {active?.label ?? "Loading county data…"}
           <span className="block text-xs font-sans text-[#9CA3AF] mt-0.5">

@@ -105,53 +105,32 @@ function StepWindow({
   instant: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_8px_30px_rgba(28,25,23,0.07)] overflow-hidden">
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#EFECE4] bg-[#FAF8F5]">
-        <Dots />
-        <span className="text-xs text-[#6B7280]">marigoldinsights.org/data-stories</span>
+    <div className="space-y-8 min-h-[440px]">
+      <p className="font-serif italic text-[1.6rem] sm:text-[1.9rem] leading-[1.2] text-[#111827] border-l-2 border-[#B45309] pl-5 min-h-[76px]">
+        &ldquo;<Typewriter text={QUESTION} active={step >= 0} instant={instant} />&rdquo;
+      </p>
+
+      <div className={`space-y-4 transition-opacity duration-500 ${step >= 1 ? "opacity-100" : "opacity-20"}`} aria-hidden={step < 1}>
+        <p className="text-[13px] leading-relaxed text-[#6B7280]">
+          <span className="font-semibold text-[#B45309]">SELECT</span> county_name, state_abbr, poor_bridge_daily_traffic{" "}
+          <span className="font-semibold text-[#B45309]">FROM</span> bridges_2025{" "}
+          <span className="font-semibold text-[#B45309]">ORDER BY</span> poor_bridge_daily_traffic{" "}
+          <span className="font-semibold text-[#B45309]">DESC LIMIT</span> 8
+        </p>
+        {rows.length > 0 ? (
+          <BridgeChart rows={rows} />
+        ) : (
+          <div className="h-[260px] flex items-center justify-center text-sm text-[#6B7280]">Loading chart…</div>
+        )}
       </div>
 
-      <div className="p-5 sm:p-6 space-y-5 min-h-[420px]">
-        <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] px-4 py-3.5 text-base text-[#111827] min-h-[56px]">
-          <Typewriter text={QUESTION} active={step >= 0} instant={instant} />
-        </div>
-
-        <div className={`space-y-5 transition-opacity duration-500 ${step >= 1 ? "opacity-100" : "opacity-25"}`} aria-hidden={step < 1}>
-          <div className="rounded-xl bg-[#F3EFE9] border border-[#E5DEC9] px-4 py-3.5 text-[13px] leading-relaxed text-[#374151]">
-            <span className="font-semibold text-[#B45309]">SELECT</span> county_name, state_abbr, poor_bridge_daily_traffic{" "}
-            <span className="font-semibold text-[#B45309]">FROM</span> bridges_2025{" "}
-            <span className="font-semibold text-[#B45309]">ORDER BY</span> poor_bridge_daily_traffic{" "}
-            <span className="font-semibold text-[#B45309]">DESC LIMIT</span> 8
-          </div>
-          {rows.length > 0 ? (
-            <BridgeChart rows={rows} />
-          ) : (
-            <div className="h-[260px] rounded-xl bg-[#F3EFE9] flex items-center justify-center text-sm text-[#6B7280]">Loading chart…</div>
-          )}
-        </div>
-
-        <div className={`transition-opacity duration-500 ${step >= 2 ? "opacity-100" : "opacity-25"}`} aria-hidden={step < 2}>
-          <div className="rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] p-4 space-y-3">
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-serif font-bold text-base text-[#111827] leading-snug">
-                {rows[0] ? `${rows[0].label} leads the nation in daily crossings over poor bridges` : "Poor bridges carry millions of daily crossings"}
-              </p>
-              <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D5A3D] border border-[#2D5A3D]/30 rounded-full px-3 py-1.5">
-                <Share2 className="w-3.5 h-3.5" /> Ready to post
-              </span>
-            </div>
-            <div className="flex items-end gap-1.5 h-10" aria-hidden="true">
-              {rows.slice(0, 8).map((r, i) => (
-                <span
-                  key={r.label}
-                  className="flex-1 rounded-t-sm bg-[#D97706]"
-                  style={{ height: `${Math.max(12, (r.value / (rows[0]?.value || 1)) * 100)}%`, opacity: i === 0 ? 1 : 0.6 }}
-                />
-              ))}
-            </div>
-            <p className="text-xs text-[#6B7280]">marigoldinsights.org · FHWA 2025 · source fingerprint attached</p>
-          </div>
-        </div>
+      <div className={`flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#111827] transition-opacity duration-500 ${step >= 2 ? "opacity-100" : "opacity-20"}`} aria-hidden={step < 2}>
+        <p className="font-serif text-lg text-[#111827] leading-snug max-w-sm">
+          {rows[0] ? `${rows[0].label} leads the nation in daily crossings over poor bridges.` : "Poor bridges carry millions of daily crossings."}
+        </p>
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2D5A3D]">
+          <Share2 className="w-4 h-4" /> Ready to post · source attached
+        </span>
       </div>
     </div>
   );

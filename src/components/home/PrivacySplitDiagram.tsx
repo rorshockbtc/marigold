@@ -48,7 +48,7 @@ export function PrivacySplitDiagram({ paused = false, showCopy = true }: { pause
         )}
 
         <div className={showCopy ? "lg:col-span-7" : "lg:col-span-12"}>
-          <div className="rounded-3xl border border-[#E5DEC9] bg-white p-4 sm:p-8">
+          <div className="py-2">
             <svg viewBox="0 0 640 330" className="w-full h-auto" role="img" aria-label="Public data flows into your browser and becomes a chart. Private files stay on your laptop and cloud upload is blocked.">
               <style>{`
                 @keyframes mg-flow { to { stroke-dashoffset: -28; } }

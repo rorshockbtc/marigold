@@ -397,7 +397,7 @@ export const MarigoldPetalHub: React.FC = () => {
           </div>
 
           {/* Right 7 cols: Live Editorial Data Plate */}
-          <div className="lg:col-span-7 bg-white border border-[#E5DEC9] rounded-2xl p-7 sm:p-9 space-y-7 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+          <div className="lg:col-span-7 border-t border-[#111827] pt-8 space-y-7">
             <div className="border-b border-[#EFECE4] pb-5 space-y-1.5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
                 {active.domain}

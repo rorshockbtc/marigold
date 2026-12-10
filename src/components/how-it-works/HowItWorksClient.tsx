@@ -300,28 +300,17 @@ export function HowItWorksClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {FOUR_PILLARS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="bg-white border border-[#E5DEC9] rounded-2xl p-7 sm:p-8 space-y-4 shadow-[0_1px_3px_rgba(28,25,23,0.04)]"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-[#F3EFE9] border border-[#E5DEC9] flex items-center justify-center text-[#B45309]">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-sm font-semibold tabular-nums text-[#9CA3AF]">
-                      0{item.step}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-serif font-medium text-[#111827]">{item.title}</h3>
-                  <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">{item.body}</p>
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-14 border-t border-[#111827]">
+            {FOUR_PILLARS.map((item) => (
+              <li key={item.step} className="py-8 border-b border-[#E5DEC9] grid grid-cols-[3.5rem_1fr] gap-4">
+                <span className="font-serif text-[2.2rem] leading-none text-[#B45309] tabular-nums">0{item.step}</span>
+                <div className="space-y-2">
+                  <h3 className="text-[1.4rem] font-serif font-normal text-[#111827] leading-snug">{item.title}</h3>
+                  <p className="text-[15px] sm:text-base text-[#4B5563] leading-relaxed">{item.body}</p>
                 </div>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -363,7 +352,7 @@ export function HowItWorksClient() {
           </div>
 
           {/* Active Swim-Lane Deep-Dive Panel */}
-          <div className="bg-white border border-[#E5DEC9] rounded-2xl p-7 sm:p-10 space-y-10 shadow-[0_1px_3px_rgba(28,25,23,0.04)]">
+          <div className="pt-10 border-t border-[#111827] space-y-10">
             <div className="space-y-4 max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">
                 {current.eyebrow}
@@ -435,12 +424,12 @@ export function HowItWorksClient() {
               <p className="text-xs font-semibold uppercase tracking-widest text-[#4B5563]">
                 Recommended Starting Points in This Lane
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x divide-[#E5DEC9] border-t border-[#E5DEC9]">
                 {current.featuredLinks.map((item) => (
                   <Link
                     key={item.title}
                     href={item.href}
-                    className="group p-5 rounded-xl bg-[#FAF8F5] border border-[#E5DEC9] hover:bg-white hover:border-[#B45309] transition-colors flex flex-col justify-between gap-3"
+                    className="group py-5 md:px-5 first:md:pl-0 last:md:pr-0 transition-colors flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
                       <div className="font-serif font-medium text-base text-[#111827] group-hover:text-[#B45309] transition-colors leading-snug">
