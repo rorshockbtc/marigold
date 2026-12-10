@@ -36,7 +36,7 @@ export default function MarketingHomePage() {
 
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
           <div className="lg:col-span-5 space-y-7">
-            <p className="mg-eyebrow">Marigold · Data stories about where you live</p>
+            <p className="mg-eyebrow">Every U.S. county · 8 public datasets</p>
             <h1 className="font-serif text-[2.75rem] sm:text-6xl leading-[1.02] tracking-[-0.025em] font-normal text-[#111827]">
               See what the data says about{" "}
               <em className="italic text-[#B45309]">where you live.</em>

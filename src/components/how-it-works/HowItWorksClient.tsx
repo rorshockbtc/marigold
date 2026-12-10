@@ -333,11 +333,10 @@ export function HowItWorksClient() {
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">
-              Choose Your Swim Lane
+              Pick where you fit
             </p>
             <h2 className="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-[#111827]">
-              Dive deeper into how Marigold fits your work—and move laterally anytime.
-            </h2>
+              Three ways to use Marigold.</h2>
           </div>
 
           {/* Lateral Swim-Lane Switcher Tabs */}
