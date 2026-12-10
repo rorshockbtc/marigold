@@ -59,11 +59,11 @@ export function Navbar() {
         >
           <MarigoldIcon className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 text-[#B45309] group-hover:scale-105 transition-transform" />
           <div className="flex flex-col">
-            <span className="text-lg sm:text-xl font-serif font-bold tracking-tight text-[#111827] leading-none group-hover:text-[#B45309] transition-colors">
+            <span className="text-xl sm:text-[1.4rem] font-serif font-medium tracking-[-0.01em] text-[#111827] leading-none group-hover:text-[#B45309] transition-colors">
               Marigold
             </span>
             <span className="hidden sm:block text-xs text-[#6B7280] font-medium mt-0.5 leading-none">
-              Public Data Observatory
+              Data stories about where you live
             </span>
           </div>
         </Link>
@@ -71,15 +71,15 @@ export function Navbar() {
         {/* Ultra-Clear 5-Item Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-1.5 text-sm font-medium">
           <Link
-            href="/how-it-works"
+            href="/county"
             onClick={() => setOpenDropdown(null)}
             className={`px-3.5 py-2.5 rounded-full transition-colors ${
-              isActive("/how-it-works")
+              isActive("/county")
                 ? "bg-[#F3EFE9] text-[#111827] font-semibold"
                 : "text-[#4B5563] hover:text-[#111827] hover:bg-[#F3EFE9]/70"
             }`}
           >
-            How It Works
+            Your County
           </Link>
 
           <Link
@@ -95,15 +95,15 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="/county"
+            href="/how-it-works"
             onClick={() => setOpenDropdown(null)}
             className={`px-3.5 py-2.5 rounded-full transition-colors ${
-              isActive("/county")
+              isActive("/how-it-works")
                 ? "bg-[#F3EFE9] text-[#111827] font-semibold"
                 : "text-[#4B5563] hover:text-[#111827] hover:bg-[#F3EFE9]/70"
             }`}
           >
-            County Lookup
+            How It Works
           </Link>
 
           {/* Explore Dropdown (Clean 2-Column: Tools + Swim Lanes) */}
@@ -138,17 +138,17 @@ export function Navbar() {
                       Data &amp; Tools
                     </div>
                     <Link
-                      href="/#data-watches"
+                      href="/watches"
                       onClick={() => setOpenDropdown(null)}
                       className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF8F5] transition-colors group"
                     >
                       <Radio className="w-4 h-4 text-[#B45309] mt-0.5 shrink-0" />
                       <div>
                         <div className="font-semibold text-[#111827] group-hover:text-[#B45309]">
-                          Recurring Data Watches
+                          Follow a dataset
                         </div>
                         <div className="text-xs text-[#6B7280] leading-snug">
-                          Live Treasury, Census &amp; federal feeds
+                          New federal releases as they land
                         </div>
                       </div>
                     </Link>
@@ -267,17 +267,17 @@ export function Navbar() {
                       </div>
                     </Link>
                     <Link
-                      href="/reports/mississippi-playbook-analysis"
+                      href="/for-election-officials"
                       onClick={() => setOpenDropdown(null)}
                       className="flex items-start gap-3 p-2.5 rounded-xl bg-[#FAF8F5] hover:bg-[#F3EFE9] border border-[#E5DEC9] transition-colors group"
                     >
                       <FileText className="w-4 h-4 text-[#B45309] mt-0.5 shrink-0" />
                       <div>
                         <div className="font-semibold text-[#B45309]">
-                          MS &amp; NC Flagship Reports
+                          For election officials
                         </div>
                         <div className="text-xs text-[#6B7280] leading-snug">
-                          Full local-only benchmark case studies
+                          Offline voter-roll checks &amp; state reports
                         </div>
                       </div>
                     </Link>
@@ -395,10 +395,10 @@ export function Navbar() {
                 Sign In
               </Link>
               <Link
-                href="/data-stories"
+                href="/county"
                 className="min-h-[42px] bg-[#B45309] hover:bg-[#111827] text-white font-semibold px-4 sm:px-5 py-2 text-xs sm:text-sm rounded-full transition-colors inline-flex items-center gap-1.5"
               >
-                <span>Start Exploring</span>
+                <span>Find your county</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </>
@@ -440,7 +440,7 @@ export function Navbar() {
               className="px-3 py-2.5 rounded-xl flex items-center gap-3 text-[#111827] font-semibold hover:bg-[#F3EFE9]"
             >
               <Compass className="w-4 h-4 text-[#B45309]" />
-              <span>How It Works &amp; Swim Lanes</span>
+              <span>How it works</span>
             </Link>
             <Link
               href="/data-stories"
@@ -448,7 +448,7 @@ export function Navbar() {
               className="px-3 py-2.5 rounded-xl flex items-center gap-3 text-[#B45309] font-semibold bg-[#FEF3C7]/60"
             >
               <Sparkles className="w-4 h-4 text-[#B45309]" />
-              <span>Data Stories Studio</span>
+              <span>Data stories</span>
             </Link>
             <Link
               href="/county"
@@ -456,29 +456,29 @@ export function Navbar() {
               className="px-3 py-2.5 rounded-xl flex items-center gap-3 text-[#111827] font-semibold hover:bg-[#F3EFE9]"
             >
               <Globe className="w-4 h-4 text-[#B45309]" />
-              <span>County Lookup (3,231 Counties)</span>
+              <span>Your county</span>
             </Link>
           </div>
 
           <div className="space-y-1 pt-3 border-t border-[#E5DEC9]">
             <div className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-              Tools &amp; Flagship Reports
+              Tools &amp; reports
             </div>
             <Link
-              href="/#data-watches"
+              href="/watches"
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-xl flex items-center gap-3 text-sm text-[#4B5563] hover:bg-[#F3EFE9]"
             >
               <Radio className="w-4 h-4 text-[#B45309]" />
-              <span>Recurring Data Watches</span>
+              <span>Follow a dataset</span>
             </Link>
             <Link
-              href="/reports/mississippi-playbook-analysis"
+              href="/for-election-officials"
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-xl flex items-center gap-3 text-sm text-[#4B5563] hover:bg-[#F3EFE9]"
             >
               <FileText className="w-4 h-4 text-[#B45309]" />
-              <span>MS &amp; NC Flagship Reports</span>
+              <span>For election officials</span>
             </Link>
             <Link
               href="/data-prep"

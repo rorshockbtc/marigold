@@ -4,29 +4,32 @@
 
 @layer base {
   :root {
-    /* Cassandra / Terracotta Garden Palette */
-    --background: #E8E2D5; /* Warm Cream Surface */
-    --foreground: #4A352F; /* Chocolate Header Text */
-    
-    --card-bg: #FDFBF7; /* Interaction Areas */
-    
-    --primary: #E05B37; /* Terracotta / Muted Sunset Orange */
+    /* Marigold ❁ palette — warm paper, ink, one amber focus */
+    --background: #FAF8F5; /* Alabaster paper */
+    --foreground: #111827; /* Ink */
+
+    --card-bg: #FFFFFF;
+
+    --primary: #B45309; /* Deep amber */
     --primary-foreground: #FFFFFF;
-    
-    --secondary: #7C665F; /* Milk Chocolate Body Text / Muted */
+
+    --secondary: #4B5563; /* Body slate */
     --secondary-foreground: #FFFFFF;
-    
-    --accent: #D97706; /* Marigold Gold Warning */
+
+    --accent: #D97706; /* Saffron */
     --accent-foreground: #FFFFFF;
-    
-    --muted: rgba(74, 53, 47, 0.05);
-    --muted-foreground: #7C665F;
-    
-    --border: rgba(74, 53, 47, 0.15); /* Soft chocolate border */
-    --input: #FDFBF7;
-    --ring: #E05B37;
-    
-    --radius: 0.75rem; /* 12px quirky border radius */
+
+    --muted: rgba(17, 24, 39, 0.04);
+    --muted-foreground: #6B7280;
+
+    --border: #E5DEC9; /* Hairline */
+    --input: #FFFFFF;
+    --ring: #B45309;
+
+    --sand: #F3EFE9;
+    --sage: #2D5A3D;
+
+    --radius: 0.75rem;
     
     /* Albers Accent Palette for Badges */
     --albers-pink-soft: #F9E6E9;
@@ -49,19 +52,45 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), var(--font-sans), sans-serif;
-  line-height: 1.8; /* Generous leading */
-  letter-spacing: 0.01em; /* Slight tracking for readability */
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif), serif;
+  font-family: var(--font-serif), Georgia, serif;
   color: var(--foreground);
-  letter-spacing: -0.02em; /* Tighter tracking for display text */
+  letter-spacing: -0.015em;
   font-weight: 500;
+  text-wrap: balance;
+  font-optical-sizing: auto;
 }
+
+p { text-wrap: pretty; }
+
+/* Marigold eyebrow: tracked small caps led by the ❁ mark */
+.mg-eyebrow {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mg-eyebrow::before { content: "\2741"; font-size: 0.95rem; letter-spacing: 0; }
+
+/* Plate caption, borrowed from the Pipes family: "Plate I · …" */
+.mg-plate {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+.mg-plate b { color: var(--foreground); font-weight: 600; }
 
 /* Component classes */
 @layer components {

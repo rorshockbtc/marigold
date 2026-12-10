@@ -56,8 +56,11 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "sans-serif"],
-        serif: ["var(--font-serif)", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        // No monospace anywhere in the Marigold brand: `font-mono` resolves to the
+        // sans face (pair with `tabular-nums` where digits must align).
+        mono: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
     },
   },

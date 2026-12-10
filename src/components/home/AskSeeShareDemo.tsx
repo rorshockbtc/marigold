@@ -13,17 +13,17 @@ const STEPS = [
   {
     n: "01",
     title: "Ask in plain English",
-    body: "Type a question the way you would ask a neighbor. Marigold knows the shape of eight federal datasets, so you never have to find a file or learn a column name.",
+    body: "Type a question the way you would ask a neighbor. You never have to find a file or learn a column name.",
   },
   {
     n: "02",
-    title: "Marigold writes the query and draws the chart",
-    body: "A query runs on your own laptop against the public data, with the SQL shown in full. If it fails, it repairs itself and tries again. You get a chart you can inspect row by row.",
+    title: "Marigold finds the answer and draws the chart",
+    body: "Marigold looks up the answer in public data, right on your computer, and draws the chart. You can see every row it used.",
   },
   {
     n: "03",
-    title: "Share a card anyone can verify",
-    body: "Export a ready-to-post image for X, Threads, or Asterisk. Every card carries a fingerprint of the exact data it came from, so readers can check your work.",
+    title: "Share a card anyone can check",
+    body: "Download a chart card ready for social media. It links back to the exact data, so readers can check your work.",
   },
 ];
 
@@ -177,22 +177,21 @@ export function AskSeeShareDemo({ paused }: { paused: boolean }) {
   return (
     <section className="border-b border-[#E5DEC9] bg-[#FAF8F5]" aria-labelledby="ask-see-share-title">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-20 sm:pt-28 pb-6 space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">How a data story gets made</p>
-        <h2 id="ask-see-share-title" className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-[#111827] max-w-2xl">
-          From a question to a chart you can{" "}
-          <span className="italic font-normal text-[#B45309]">defend.</span>
+        <p className="mg-eyebrow">How it works</p>
+        <h2 id="ask-see-share-title" className="text-[2rem] sm:text-[2.6rem] leading-[1.08] font-serif font-normal tracking-[-0.02em] text-[#111827] max-w-2xl">
+          Ask a question. Get a chart. Share it.
         </h2>
       </div>
 
       {/* Desktop: sticky scroll storytelling */}
-      <div ref={sectionRef} className="hidden lg:block relative h-[270vh]">
+      <div ref={sectionRef} className="hidden lg:block relative h-[190vh]">
         <div className="sticky top-20 max-w-6xl mx-auto px-8 grid grid-cols-12 gap-14 items-center h-[calc(100vh-6rem)]">
           <ol className="col-span-5 space-y-8">
             {STEPS.map((s, i) => (
               <li
                 key={s.n}
                 className={`border-l-2 pl-6 transition-all duration-500 ${
-                  step === i ? "border-[#B45309] opacity-100" : "border-[#E5DEC9] opacity-45"
+                  step === i ? "border-[#B45309] opacity-100" : "border-[#E5DEC9] opacity-55"
                 }`}
               >
                 <p className="text-sm font-semibold text-[#B45309] tabular-nums">{s.n}</p>

@@ -74,10 +74,14 @@ export default function AppNavigationWrapper({ children }: { children: React.Rea
     return <>{children}</>;
   }
 
+  // Marketing / editorial pages render full-bleed (they manage their own max-width).
+  const FULL_BLEED = ['/overview', '/how-it-works', '/watches', '/datasets', '/for-election-officials'];
+  const isFullBleed = pathname === '/' || FULL_BLEED.some((r) => pathname === r || pathname.startsWith(`${r}/`));
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans">
       <Navbar />
-      <main className={`flex-1 ${pathname === '/' || pathname.startsWith('/overview') ? '' : 'container mx-auto p-4 md:p-8'}`}>
+      <main className={`flex-1 ${isFullBleed ? '' : 'container mx-auto p-4 md:p-8'}`}>
         {children}
       </main>
       <Footer />

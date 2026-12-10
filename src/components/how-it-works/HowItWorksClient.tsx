@@ -2,8 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { PrivacySplitDiagram } from "@/components/home/PrivacySplitDiagram";
-import { ProductScreens } from "@/components/home/ProductScreens";
+import { HowItWorksFaq } from "@/components/how-it-works/HowItWorksFaq";
 import {
   ArrowRight,
   Compass,
@@ -277,44 +276,27 @@ export function HowItWorksClient() {
   const current = SWIM_LANES.find((l) => l.id === activeLane) || SWIM_LANES[0];
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-[#111827] font-sans">
-      {/* HERO: Big Plain-English Explanation */}
-      <section className="border-b border-[#E5DEC9] bg-[#F3EFE9] py-16 sm:py-20 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B45309]">
-            <Compass className="w-4 h-4" />
-            <span>How Marigold Works</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold tracking-tight text-[#111827] leading-[1.08] max-w-3xl">
-            One local data hub.{" "}
-            <span className="italic font-normal text-[#B45309]">
-              Every public dataset around you, finally within reach.
-            </span>
+    <div className="min-h-screen bg-[#FAF8F5] text-[#111827] font-sans">
+      {/* HERO */}
+      <section className="border-b border-[#E5DEC9] bg-[#FAF8F5] pt-16 pb-14 sm:pt-20 sm:pb-16 px-4 sm:px-8">
+        <div className="max-w-6xl mx-auto space-y-5">
+          <p className="mg-eyebrow">How it works</p>
+          <h1 className="font-serif font-normal text-[2.5rem] sm:text-[3.4rem] leading-[1.04] tracking-[-0.025em] text-[#111827] max-w-3xl">
+            Look up a place. Notice something. Share it with proof.
           </h1>
-          <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-3xl">
-            Marigold is a local-first public data and civic storytelling platform—and the quantitative sister app to{" "}
-            <a
-              href="https://pipes.pink"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-[#B45309]/50 underline-offset-4 text-[#111827] hover:text-[#B45309]"
-            >
-              Pipes
-            </a>
-            . Think of it like a marigold bloom: one fast analytical engine sits quietly on your own laptop, while radiating petals pull in federal infrastructure, housing, spending, Treasury reports, health data, custom URLs, or sensitive offline files.
+          <p className="text-lg text-[#4B5563] leading-relaxed max-w-2xl">
+            Marigold gathers public data from federal agencies, joins it on every U.S. county, and runs it right in your browser. You ask questions, it draws the charts, and every chart links back to the data it came from.
           </p>
         </div>
       </section>
 
       {/* THE 4-STEP ARCHITECTURE OVERVIEW (Spacious, Clean Cards) */}
       <section className="border-b border-[#E5DEC9] bg-[#FAF8F5] py-16 sm:py-20 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto space-y-10">
+        <div className="max-w-6xl mx-auto space-y-10">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">
-              The Big Picture
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#111827]">
-              Two-lane compute: effortless for public data, air-gapped for private files.
+            <p className="mg-eyebrow">The big picture</p>
+            <h2 className="font-serif font-normal text-[2rem] sm:text-[2.4rem] leading-[1.1] tracking-[-0.02em] text-[#111827]">
+              Public data runs in your browser. Private files never leave your computer.
             </h2>
           </div>
 
@@ -334,7 +316,7 @@ export function HowItWorksClient() {
                       0{item.step}
                     </span>
                   </div>
-                  <h3 className="text-xl font-serif font-bold text-[#111827]">{item.title}</h3>
+                  <h3 className="text-xl font-serif font-medium text-[#111827]">{item.title}</h3>
                   <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">{item.body}</p>
                 </div>
               );
@@ -343,19 +325,17 @@ export function HowItWorksClient() {
         </div>
       </section>
 
-      <PrivacySplitDiagram />
-
-      <ProductScreens />
+      <HowItWorksFaq />
 
 
       {/* LATERAL SWIM-LANE EXPLORER */}
       <section id="swim-lanes" className="py-16 sm:py-24 px-4 sm:px-8 bg-[#F3EFE9]">
-        <div className="max-w-5xl mx-auto space-y-10">
+        <div className="max-w-6xl mx-auto space-y-10">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">
               Choose Your Swim Lane
             </p>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-[#111827]">
+            <h2 className="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-[#111827]">
               Dive deeper into how Marigold fits your work—and move laterally anytime.
             </h2>
           </div>
@@ -389,7 +369,7 @@ export function HowItWorksClient() {
               <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">
                 {current.eyebrow}
               </p>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#111827] leading-snug">
+              <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#111827] leading-snug">
                 {current.headline}
               </h3>
               <p className="text-base text-[#4B5563] leading-relaxed">{current.summary}</p>
@@ -402,7 +382,7 @@ export function HowItWorksClient() {
                   <span className="text-xs font-bold uppercase tracking-widest text-[#B45309] tabular-nums">
                     Step {s.step}
                   </span>
-                  <h4 className="font-serif font-bold text-lg text-[#111827]">{s.title}</h4>
+                  <h4 className="font-serif font-medium text-lg text-[#111827]">{s.title}</h4>
                   <p className="text-sm text-[#4B5563] leading-relaxed">{s.detail}</p>
                 </div>
               ))}
@@ -464,7 +444,7 @@ export function HowItWorksClient() {
                     className="group p-5 rounded-xl bg-[#FAF8F5] border border-[#E5DEC9] hover:bg-white hover:border-[#B45309] transition-colors flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <div className="font-serif font-bold text-base text-[#111827] group-hover:text-[#B45309] transition-colors leading-snug">
+                      <div className="font-serif font-medium text-base text-[#111827] group-hover:text-[#B45309] transition-colors leading-snug">
                         {item.title}
                       </div>
                       <p className="text-xs text-[#4B5563] leading-relaxed">{item.subtitle}</p>
@@ -495,6 +475,6 @@ export function HowItWorksClient() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

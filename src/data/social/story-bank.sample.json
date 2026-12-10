@@ -1,0 +1,78 @@
+[
+  {
+    "id": "2026-12-11-am-bridges-age",
+    "slot": "morning-map",
+    "title": "Old bridges, by county",
+    "source": "FHWA National Bridge Inventory, 2025",
+    "path": "/county",
+    "scope": "us",
+    "approved": false,
+    "posts": [
+      {
+        "text": "America has 624,167 inspected bridges. 41,677 are rated poor, and together they carry 163.8 million crossings a day.\n\nHow does your county look? ❁\nSource: FHWA, 2025",
+        "image": "TODO(gemini): render map card — share of bridges rated poor by county",
+        "imageAlt": "U.S. county map shaded by the share of bridges rated poor, darkest in the Midwest and Northeast."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-11-pm-housing",
+    "slot": "evening-thread",
+    "title": "Where America is actually building",
+    "source": "Census Building Permits Survey, 2025",
+    "path": "/data-stories?starter=census-2025-housing-construction-boom",
+    "scope": "us",
+    "approved": false,
+    "posts": [
+      {
+        "text": "U.S. counties permitted 1.43 million new homes in 2025, worth $378.5 billion.\n\nBut the building is wildly uneven. A thread on where it's happening ❁",
+        "image": "TODO(gemini): bar card — top 10 counties by new homes per 1,000 residents",
+        "imageAlt": "Bar chart of the ten U.S. counties with the most new homes permitted per 1,000 residents in 2025."
+      },
+      {
+        "text": "Fast-growing suburbs lead per resident. Many places with the worst rent burden are building almost nothing.\n\nSource: Census Building Permits Survey + County Health Rankings, 2025"
+      },
+      {
+        "text": "See how many homes your county permitted last year:"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-am-federal-dollars",
+    "slot": "morning-map",
+    "title": "Federal dollars per resident",
+    "source": "USAspending.gov, FY2025",
+    "path": "/county",
+    "scope": "us",
+    "approved": false,
+    "posts": [
+      {
+        "text": "$4.07 trillion in federal obligations in FY2025, mapped to every county. $709.5B of it was contracts and $313.2B grants.\n\nWhere does it land near you? ❁\nSource: USAspending, FY2025",
+        "image": "TODO(gemini): map card — federal dollars per resident by county",
+        "imageAlt": "U.S. county map shaded green by federal dollars per resident in fiscal year 2025."
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-pm-hospitals",
+    "slot": "evening-thread",
+    "title": "Counties with no hospital",
+    "source": "HHS hospital registry + CDC PLACES, 2024",
+    "path": "/data-stories?starter=public-health-disability-hospital-deserts",
+    "scope": "us",
+    "approved": false,
+    "posts": [
+      {
+        "text": "659 U.S. counties have no acute-care hospital.\n\nIn many of them, more than 1 in 3 adults lives with a disability, and many lack reliable transportation. A short thread ❁",
+        "image": "TODO(gemini): map card — counties with zero acute hospitals",
+        "imageAlt": "U.S. county map highlighting the 659 counties with no acute-care hospital."
+      },
+      {
+        "text": "We joined 6,732 registered hospitals with CDC disability and transportation estimates to find where the gaps overlap.\n\nSource: HHS + CDC PLACES, 2024"
+      },
+      {
+        "text": "Look up your county's hospital count:"
+      }
+    ]
+  }
+]

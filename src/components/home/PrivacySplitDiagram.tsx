@@ -29,12 +29,12 @@ export function PrivacySplitDiagram({ paused = false, showCopy = true }: { pause
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {showCopy && (
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#2D5A3D]">Two paths, one rule</p>
-            <h2 id="privacy-split-title" className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-[#111827]">
-              Public data goes to your browser. <span className="italic font-normal text-[#B45309]">Private data never leaves your laptop.</span>
+            <p className="mg-eyebrow">Privacy</p>
+            <h2 id="privacy-split-title" className="text-[2rem] sm:text-[2.6rem] leading-[1.08] font-serif font-normal tracking-[-0.02em] text-[#111827]">
+              Public data in your browser. Private files stay on your computer.
             </h2>
             <p className="text-base text-[#4B5563] leading-relaxed">
-              Public datasets are streamed in compact pieces and crunched right in your browser. When a file holds personal records, Marigold blocks any upload and runs everything offline.
+              Public data loads straight into your browser, so there is nothing to install. If you open a file with personal records in it, Marigold keeps it on your computer and never uploads it.
             </p>
             <Link
               href="/compliance"

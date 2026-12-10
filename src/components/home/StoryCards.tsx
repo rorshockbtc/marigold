@@ -52,20 +52,6 @@ const OTHERS: Story[] = [
     series: "permitsPer1k",
   },
   {
-    number: "03",
-    category: "Offline PII case study · MS & NC editions",
-    badge: "Local-only audit",
-    title: "Mississippi vs. North Carolina: Two Opposite Forces Behind 100%+ Voter Rolls",
-    summary:
-      "Our signature proof of private local compute: auditing millions of sensitive state roll records offline on a laptop, then joining zero-PII county totals against Census margins of error and IRS migration.",
-    metric: "182 counties · zero PII uploaded",
-    href: "/reports/mississippi-playbook-analysis",
-    secondaryHref: "/data-stories?starter=ms-nc-cvap-moe-outliers",
-    cta: "Read the report",
-    photo: "/images/home/story-offline.jpg",
-    alt: "A closed laptop on a wooden desk beside a printed county map, a pencil and a coffee cup",
-  },
-  {
     number: "04",
     category: "Public money · USAspending FY2025",
     badge: "Monthly watch",
@@ -151,19 +137,19 @@ export function StoryCards() {
       <div className="max-w-6xl mx-auto space-y-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#B45309]">Flagship data stories</p>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-[#111827]">
-              Stories anyone can audit <span className="italic font-normal text-[#B45309]">down to the row.</span>
+            <p className="mg-eyebrow">Data stories</p>
+            <h2 className="text-[2rem] sm:text-[2.6rem] leading-[1.08] font-serif font-normal tracking-[-0.02em] text-[#111827]">
+              Stories from the data
             </h2>
             <p className="text-base text-[#4B5563] leading-relaxed">
-              Every story pairs plain-English reporting with the underlying query, a verifiable dataset fingerprint, and a one-click chart card ready for X, Threads, or Substack.
+              Each story is written in plain English and links back to the exact data behind it, so anyone can check the numbers.
             </p>
           </div>
           <Link
             href="/data-stories"
             className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-full border border-[#D6CEBA] bg-white text-sm font-semibold text-[#111827] hover:border-[#B45309] hover:text-[#B45309] transition-colors"
           >
-            <span>Browse all stories</span>
+            <span>See all stories</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -196,7 +182,7 @@ export function StoryCards() {
           </div>
         </article>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {OTHERS.map((s) => (
             <article key={s.number} className="rounded-3xl border border-[#E5DEC9] bg-white overflow-hidden flex flex-col">
               <Photo story={s} className="aspect-[3/2]" sizes="(min-width: 768px) 50vw, 100vw" />

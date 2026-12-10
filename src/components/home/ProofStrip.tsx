@@ -79,7 +79,7 @@ export function ProofStrip({ paused }: { paused: boolean }) {
           {items.map((item, i) => (
             <div key={item.label} className={`px-0 lg:px-6 ${i === 0 ? "lg:pl-0" : ""} ${i === items.length - 1 ? "lg:pr-0" : ""} space-y-2`}>
               <dt className="sr-only">{item.label}</dt>
-              <dd className="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-[#111827]">
+              <dd className="font-serif font-normal text-[2.1rem] sm:text-[2.6rem] tracking-[-0.02em] text-[#111827]">
                 {i === items.length - 1 ? (
                   <span className="text-[#2D5A3D] tabular-nums">0 bytes</span>
                 ) : (

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lora, Roboto, Inter, Fraunces } from "next/font/google";
+import { Newsreader, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { AuthProvider } from "@/lib/auth/AuthContext";
@@ -14,25 +14,20 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { DuckDBProvider } from "@/lib/data/DuckDBProvider";
 import { StateBenchmarkProvider } from "@/lib/data/StateBenchmarkContext";
 
-const lora = Lora({
+// Marigold type system: Newsreader (editorial display, optical sizes) + Public Sans
+// (the U.S. Web Design System typeface — literally the type of public records).
+const newsreader = Newsreader({
   variable: "--font-serif",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
-const roboto = Roboto({
+const publicSans = Public_Sans({
   variable: "--font-sans",
-  weight: ["300", "400", "500", "700"],
   subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -75,7 +70,7 @@ export default function RootLayout({
   return (
     <ClerkProvider dynamic publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "pk_test_ZXF1aXBwZWQtZGFzc2llLTkxLmNsZXJrLmFjY291bnRzLmRldiQ"}>
       <html lang="en" suppressHydrationWarning>
-        <body suppressHydrationWarning className={`${roboto.variable} ${lora.variable} ${inter.variable} ${fraunces.variable} font-sans antialiased min-h-screen flex flex-col`}>
+        <body suppressHydrationWarning className={`${publicSans.variable} ${newsreader.variable} font-sans antialiased min-h-screen flex flex-col`}>
           <AuthProvider>
             <StateBenchmarkProvider>
               <WorkspaceProvider>
